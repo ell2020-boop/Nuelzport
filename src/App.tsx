@@ -4,8 +4,6 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
-  Mail,
-  MessageCircle,
 } from 'lucide-react';
 import {
   DESIGNER_PROFILE,
@@ -26,6 +24,7 @@ import { ResilientImage } from './components/ResilientImage';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { HeroAmbientBackdrop } from './components/HeroAmbientBackdrop';
 import { FaqAccordion } from './components/FaqAccordion';
+import { ContactForm } from './components/ContactForm';
 import {
   EDITORIAL_EASE,
   RevealBlock,
@@ -223,10 +222,8 @@ export default function App() {
     setSelectedProject(filteredProjects[nextIndex]);
   };
 
-  const handleInquireSimilar = (project: PortfolioProject) => {
+  const handleInquireSimilar = (_project: PortfolioProject) => {
     setSelectedProject(null);
-    const subject = encodeURIComponent(`Project Inquiry: ${project.title}`);
-    window.location.href = `mailto:${DESIGNER_PROFILE.email}?subject=${subject}`;
     navigateToPage('about', 'contact');
   };
 
@@ -817,62 +814,30 @@ export default function App() {
                   className="relative border-t border-[#18181B] bg-[#05070C]/45 backdrop-blur-sm flex-1 scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-28">
-                    <div className="space-y-6">
-                      <RevealBlock y={12}>
-                        <p className="text-xs font-medium text-[#60A5FA]">Contact</p>
-                      </RevealBlock>
-                      <MaskedLineReveal delay={0.06}>
-                        <h2 className="max-w-3xl text-3xl sm:text-5xl font-semibold tracking-tight text-[#F4F4F5] leading-[1.1]">
-                          Ready to elevate your business online?
-                        </h2>
-                      </MaskedLineReveal>
-                      <RevealBlock y={16} delay={0.12}>
-                        <p className="text-base leading-relaxed text-[#D4D4D8] max-w-xl">
-                          Whether you run a home service business, clinic, wellness brand,
-                          hospitality venue, or need a focused one-page site, reach out to discuss
-                          your website.
-                        </p>
-                      </RevealBlock>
+                    <div className="max-w-3xl mx-auto space-y-8">
+                      <div className="space-y-4">
+                        <RevealBlock y={12}>
+                          <p className="text-xs font-medium text-[#60A5FA]">Contact</p>
+                        </RevealBlock>
+                        <MaskedLineReveal delay={0.06}>
+                          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F4F4F5] leading-[1.1]">
+                            Ready to elevate your business online?
+                          </h2>
+                        </MaskedLineReveal>
+                        <RevealBlock y={16} delay={0.12}>
+                          <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
+                            Whether you run a home service business, clinic, wellness brand,
+                            hospitality venue, or need a focused one-page site, reach out to discuss
+                            your website.
+                          </p>
+                        </RevealBlock>
+                      </div>
 
-                      <RevealBlock y={18} delay={0.18}>
-                        <div className="pt-4 !mb-3 flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-                          <motion.a
-                            href={`mailto:${DESIGNER_PROFILE.email}`}
-                            whileHover={{ y: -2.5 }}
-                            whileTap={{ scale: 0.97 }}
-                            transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                            className="cta-shimmer group inline-flex items-center gap-2.5 px-6 py-3.5 text-base sm:text-lg font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 whitespace-nowrap"
-                          >
-                            <Mail
-                              className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
-                              aria-hidden="true"
-                            />
-                            <span>Send an email</span>
-                          </motion.a>
-
-                          <motion.a
-                            href={DESIGNER_PROFILE.whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ y: -2.5 }}
-                            whileTap={{ scale: 0.97 }}
-                            transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                            className="cta-shimmer group inline-flex items-center gap-2.5 px-6 py-3.5 text-base sm:text-lg font-semibold text-white bg-[#15803D] hover:bg-[#166534] border border-[#22C55E]/40 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4ADE80] rounded-lg transition-colors duration-150 whitespace-nowrap"
-                          >
-                            <MessageCircle
-                              className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
-                              aria-hidden="true"
-                            />
-                            <span>WhatsApp</span>
-                            <ArrowUpRight
-                              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              aria-hidden="true"
-                            />
-                          </motion.a>
-                        </div>
+                      <RevealBlock y={20} delay={0.16}>
+                        <ContactForm />
                       </RevealBlock>
 
-                      <RevealBlock y={10} delay={0.24}>
+                      <RevealBlock y={10} delay={0.2}>
                         <p className="text-center text-sm text-[#A1A1AA]">
                           I respond within 4 hours.
                         </p>
@@ -924,12 +889,15 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-6">
-              <a
-                href={`mailto:${DESIGNER_PROFILE.email}`}
-                className="hover:text-[#E4E4E7] transition-colors"
+              <motion.button
+                type="button"
+                onClick={() => navigateToPage('about', 'contact')}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                className="text-[#A1A1AA] hover:text-[#E4E4E7] transition-colors cursor-pointer whitespace-nowrap"
               >
-                {DESIGNER_PROFILE.email}
-              </a>
+                Contact
+              </motion.button>
               <motion.button
                 type="button"
                 onClick={() => navigateToPage('home', 'home')}

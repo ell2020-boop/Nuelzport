@@ -70,7 +70,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   </span>
                   <span
                     className={`text-sm sm:text-base font-medium leading-snug transition-colors duration-200 ${
-                      isOpen ? 'text-[#F4F4F5]' : 'text-[#E4E4E7] group-hover:text-white'
+                      isOpen
+                        ? 'text-[#93C5FD]'
+                        : 'text-[#60A5FA] group-hover:text-[#93C5FD]'
                     }`}
                   >
                     {item.question}

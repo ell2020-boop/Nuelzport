@@ -49,7 +49,6 @@ export interface ProcessStep {
 export const DESIGNER_PROFILE = {
   name: 'Fortune Allwell',
   title: 'Web Designer for Businesses & Brands',
-  email: 'fortuneallwell2020@gmail.com',
   whatsappUrl: 'https://wa.me/+2348144771422',
   whatsappDisplay: '+234 814 477 1422',
   location: 'Remote Worldwide',
