@@ -58,8 +58,8 @@ export const DESIGNER_PROFILE = {
 export const PROOF_METRICS = [
   { value: '2+', label: 'Years Designing', context: 'Home services, One-page, Hospitality, Health & Wellness sites' },
   { value: '3', label: 'Core Niches', context: 'Home services, Hospitality & One-page sites' },
-  { value: '4h', label: 'Response Window', context: 'Direct WhatsApp & Email Replies' },
-  { value: '100%', label: 'Mobile-First Builds', context: 'One-Tap Call, WhatsApp & Email' },
+  { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
+  { value: '100%', label: 'Mobile-First Builds', context: 'One-Tap Call, WhatsApp, Email & Contact Form' },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
