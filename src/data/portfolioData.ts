@@ -224,8 +224,8 @@ export const SERVICE_GUARANTEES: GuaranteeCard[] = [
     step: '03',
     title: 'Direct One-Tap Contact',
     detail:
-      'No buried forms or friction. Visitors can reach you in one tap via WhatsApp, direct phone call, or email right where they decide to book or request a quote.',
-    highlight: 'WhatsApp, Call & Email ready',
+      'Zero friction when visitors are ready to inquire. Clients can reach you seamlessly through clean contact forms, one-tap WhatsApp, direct phone call, or email right where they decide to book or request a quote.',
+    highlight: 'Contact Forms, WhatsApp, Call & Email ready',
   },
 ];
 
