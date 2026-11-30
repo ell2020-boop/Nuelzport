@@ -48,7 +48,7 @@ export function CaseStudyModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-[#080F1E]/75 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -56,11 +56,11 @@ export function CaseStudyModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0C0C0E] border border-[#27272A] rounded-2xl shadow-2xl"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0B1324] border border-[#1E2E4E] rounded-2xl shadow-2xl shadow-black/55"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#0C0C0E]/95 backdrop-blur-md border-b border-[#27272A]">
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#0B1324]/95 backdrop-blur-md border-b border-[#1E2E4E]">
               <div className="flex items-center gap-2 text-xs text-[#A1A1AA] min-w-0 truncate">
                 <span>{project.client}</span>
                 <span aria-hidden="true">·</span>
@@ -80,7 +80,7 @@ export function CaseStudyModal({
                   whileHover={{ scale: 1.06 }}
                   whileTap={{ scale: 0.92 }}
                   aria-label="Previous project"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#27272A] text-[#E4E4E7] hover:bg-[#18181B] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#263554] text-[#E4E4E7] hover:bg-[#182748] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </motion.button>
@@ -90,7 +90,7 @@ export function CaseStudyModal({
                   whileHover={{ scale: 1.06 }}
                   whileTap={{ scale: 0.92 }}
                   aria-label="Next project"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#27272A] text-[#E4E4E7] hover:bg-[#18181B] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#263554] text-[#E4E4E7] hover:bg-[#182748] transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
@@ -101,7 +101,7 @@ export function CaseStudyModal({
                   whileTap={{ scale: 0.92 }}
                   transition={{ duration: 0.18 }}
                   aria-label="Close case study"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#18181B] text-[#F4F4F5] hover:bg-[#27272A] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#182748] text-[#F4F4F5] hover:bg-[#223560] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </motion.button>
@@ -118,7 +118,7 @@ export function CaseStudyModal({
                 transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                 className="p-6 sm:p-8 space-y-8"
               >
-                <div className="h-64 sm:h-96 overflow-hidden rounded-xl border border-[#27272A] bg-[#050505]">
+                <div className="h-64 sm:h-96 overflow-hidden rounded-xl border border-[#1E2E4E] bg-[#09101E]">
                   <ResilientImage
                     src={project.image}
                     alt={project.imageAlt}
@@ -193,7 +193,7 @@ export function CaseStudyModal({
                         rel="noopener noreferrer"
                         whileHover={{ y: -1.5, scale: 1.02 }}
                         whileTap={{ scale: 0.95 }}
-                        className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#F4F4F5] bg-[#141824] hover:bg-[#1E2436] border border-[#27272A] hover:border-[#4ADE80]/40 rounded-lg transition-colors whitespace-nowrap"
+                        className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#F4F4F5] bg-[#182748] hover:bg-[#21345E] border border-[#2E4066] hover:border-[#4ADE80]/40 rounded-lg transition-colors whitespace-nowrap"
                       >
                         <span>Visit Live Site</span>
                         <motion.span

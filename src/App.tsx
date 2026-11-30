@@ -248,7 +248,7 @@ export default function App() {
                 {/* Hero & Proof Strip */}
                 <section
                   id="home-section"
-                  className="relative w-full overflow-hidden bg-[#050811]"
+                  className="relative w-full overflow-hidden bg-[#0D1528]"
                 >
                   <HeroAmbientBackdrop />
 
@@ -312,24 +312,56 @@ export default function App() {
                         </RevealBlock>
                       </div>
 
-                      {/* Right Column: Clean Website Preview Visual */}
+                      {/* Right Column: Clean Website Preview Visual with Continuous Loop Motion */}
                       <div className="lg:col-span-5">
-                        <TiltMediaFrame className="group relative h-80 sm:h-[420px] lg:h-full min-h-[380px] overflow-hidden rounded-2xl border border-[#27272A] hover:border-[#3B82F6]/60 bg-[#0C0C0E] shadow-2xl shadow-black/60 transition-colors duration-500">
-                          <ResilientImage
-                            src="/src/assets/images/hero_home_service_website_1795569770291.jpg"
-                            alt="High-end residential home service website displayed on a studio monitor"
-                            title="Home Service Website Preview"
-                            className="w-full h-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] group-hover:brightness-105 will-change-transform"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-[#3B82F6]/10 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                          />
-                          <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#E4E4E7]">
-                            <span>{DESIGNER_PROFILE.availability}</span>
-                            <span className="font-mono tabular-nums text-[#60A5FA]">2026 Portfolio</span>
-                          </div>
-                        </TiltMediaFrame>
+                        <motion.div
+                          animate={{
+                            y: [0, -10, 0],
+                            rotateZ: [-0.45, 0.45, -0.45],
+                          }}
+                          transition={{
+                            duration: 5.2,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                          }}
+                          className="h-full will-change-transform"
+                        >
+                          <TiltMediaFrame className="group relative h-80 sm:h-[420px] lg:h-full min-h-[380px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/65 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
+                            <motion.div
+                              animate={{
+                                scale: [1.02, 1.11, 1.05, 1.02],
+                                x: [0, -14, 10, 0],
+                                y: [0, -8, 6, 0],
+                              }}
+                              transition={{
+                                duration: 9,
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                              }}
+                              className="w-full h-full will-change-transform"
+                            >
+                              <ResilientImage
+                                src="/src/assets/images/hero_home_service_website_1795569770291.jpg"
+                                alt="High-end residential home service website displayed on a studio monitor"
+                                title="Home Service Website Preview"
+                                ambientMotion={false}
+                                className="w-full h-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-105 will-change-transform"
+                              />
+                            </motion.div>
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-image-sheen"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1528]/75 via-transparent to-[#3B82F6]/15 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                            />
+                            <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#E4E4E7]">
+                              <span>{DESIGNER_PROFILE.availability}</span>
+                              <span className="font-mono tabular-nums text-[#60A5FA]">2026 Portfolio</span>
+                            </div>
+                          </TiltMediaFrame>
+                        </motion.div>
                       </div>
                     </div>
 
@@ -364,10 +396,10 @@ export default function App() {
                 {/* SUBTLE EDITORIAL MARQUEE DIVIDER WITH EDGE FADE MASKS */}
                 <div
                   aria-hidden="true"
-                  className="relative border-y border-[#18181B] bg-[#060911]/70 backdrop-blur-md py-3.5 overflow-hidden select-none"
+                  className="relative border-y border-[#1E293B] bg-[#0F182D]/75 backdrop-blur-md py-3.5 overflow-hidden select-none"
                 >
-                  <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#05070C] to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#05070C] to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#0F182D] to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#0F182D] to-transparent" />
 
                   <div className="animate-editorial-marquee text-xs sm:text-sm tracking-wide text-[#94A3B8]">
                     {[0, 1].map((loopIdx) => (
@@ -411,7 +443,7 @@ export default function App() {
                       <div
                         role="group"
                         aria-label="Filter projects by category"
-                        className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0C0C0E] border border-[#27272A] rounded-lg self-start md:self-auto"
+                        className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0B1324]/92 border border-[#1E2E4E] rounded-lg self-start md:self-auto shadow-lg shadow-black/30"
                       >
                         {FILTER_CATEGORIES.map((category) => {
                           const isActive = activeCategory === category;
@@ -463,7 +495,7 @@ export default function App() {
                             }}
                             whileHover={{ y: -4 }}
                             whileTap={{ scale: 0.985 }}
-                            className={`group rounded-2xl border border-[#27272A] bg-[#080B12]/80 backdrop-blur-md overflow-hidden transition-colors duration-300 hover:border-[#3B82F6]/45 shadow-xl shadow-black/30 ${
+                            className={`group rounded-2xl border border-[#1E2E4E] bg-[#0B1324]/92 backdrop-blur-md overflow-hidden transition-colors duration-300 hover:border-[#3B82F6]/60 shadow-xl shadow-black/40 ${
                               isWideFeatured ? 'md:col-span-2' : ''
                             }`}
                           >
@@ -474,7 +506,7 @@ export default function App() {
                                 className="w-full text-left block cursor-pointer focus-visible:outline-none flex-1"
                               >
                                 <div
-                                  className={`relative overflow-hidden bg-[#050505] ${
+                                  className={`relative overflow-hidden bg-[#09101E] ${
                                     isWideFeatured ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/3]'
                                   }`}
                                 >
@@ -486,7 +518,7 @@ export default function App() {
                                   />
                                   <div
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0C0E]/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"
+                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1324]/75 via-transparent to-transparent opacity-65 group-hover:opacity-80 transition-opacity duration-500"
                                   />
                                 </div>
 
@@ -596,7 +628,7 @@ export default function App() {
                 {/* Services Section */}
                 <section
                   id="services-section"
-                  className="border-t border-[#18181B] bg-[#060911]/55 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#101B32]/65 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -694,7 +726,7 @@ export default function App() {
                   <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
                     {/* Portrait Column with 3D Interactive Tilt */}
                     <div className="lg:col-span-5">
-                      <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#27272A] hover:border-[#3B82F6]/55 bg-[#0C0C0E] transition-colors duration-500">
+                      <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                         <ResilientImage
                           src="/assets/aistudio/668901_f28459b2.png"
                           alt="Portrait of web designer Fortune Allwell"
@@ -703,7 +735,7 @@ export default function App() {
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-[#3B82F6]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1528]/40 via-transparent to-[#3B82F6]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                         />
                       </TiltMediaFrame>
                     </div>
@@ -806,7 +838,7 @@ export default function App() {
                 {/* Process & Guarantees Section (replaces fabricated reviews) */}
                 <section
                   id="guarantees-section"
-                  className="border-t border-[#18181B] bg-[#060911]/55 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#101C36]/45 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="space-y-2 mb-12 max-w-xl">
@@ -833,7 +865,7 @@ export default function App() {
                             ease: EDITORIAL_EASE,
                           }}
                           whileHover={{ y: -5 }}
-                          className="group rounded-2xl border border-[#27272A] hover:border-[#3B82F6]/45 bg-[#080B12]/80 backdrop-blur-md shadow-xl shadow-black/30 transition-colors duration-300"
+                          className="group rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324]/92 backdrop-blur-md shadow-xl shadow-black/40 transition-colors duration-300"
                         >
                           <SpotlightSurface className="p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
                             <div className="relative z-20 space-y-3">
@@ -861,7 +893,7 @@ export default function App() {
                 {/* FAQ Section */}
                 <section
                   id="faq-section"
-                  className="border-t border-[#18181B] bg-[#050811]/70 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#0F1B34]/45 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -892,7 +924,7 @@ export default function App() {
                 {/* Contact Section */}
                 <section
                   id="contact-section"
-                  className="relative border-t border-[#18181B] bg-[#05070C]/45 backdrop-blur-sm flex-1 scroll-mt-16"
+                  className="relative border-t border-[#1E293B] bg-[#12203D]/40 backdrop-blur-sm flex-1 scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-28">
                     <div className="max-w-3xl mx-auto space-y-8">
@@ -975,7 +1007,7 @@ export default function App() {
         </main>
 
         {/* QUIET FOOTER */}
-        <footer className="border-t border-[#18181B] bg-[#05070C]/80 backdrop-blur-md">
+        <footer className="border-t border-[#1E293B] bg-[#0D1528]/85 backdrop-blur-md">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
             <div>
               © <span className="tabular-nums">2026</span> {DESIGNER_PROFILE.name}. All rights reserved.

@@ -130,7 +130,7 @@ export function ContactForm() {
   };
 
   return (
-    <SpotlightSurface className="rounded-2xl border border-[#27272A] bg-[#080B12]/85 backdrop-blur-md shadow-2xl shadow-black/40">
+    <SpotlightSurface className="rounded-2xl border border-[#1E2E4E] bg-[#0B1324]/92 backdrop-blur-md shadow-xl shadow-black/45">
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -176,7 +176,7 @@ export function ContactForm() {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'contact-name-error' : undefined}
               placeholder="Your full name"
-              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#050811]/90 border rounded-lg transition-colors focus:outline-none ${
+              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#0F1930] border rounded-lg transition-colors focus:outline-none ${
                 errors.name
                   ? 'border-[#FB7185] focus:border-[#FB7185]'
                   : 'border-[#27272A] focus:border-[#3B82F6]'
@@ -207,7 +207,7 @@ export function ContactForm() {
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
               placeholder="+1 (555) 234-5678"
-              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#050811]/90 border rounded-lg transition-colors focus:outline-none ${
+              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#0F1930] border rounded-lg transition-colors focus:outline-none ${
                 errors.phone
                   ? 'border-[#FB7185] focus:border-[#FB7185]'
                   : 'border-[#27272A] focus:border-[#3B82F6]'
@@ -239,7 +239,7 @@ export function ContactForm() {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'contact-email-error' : undefined}
               placeholder="you@business.com"
-              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#050811]/90 border rounded-lg transition-colors focus:outline-none ${
+              className={`w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#0F1930] border rounded-lg transition-colors focus:outline-none ${
                 errors.email
                   ? 'border-[#FB7185] focus:border-[#FB7185]'
                   : 'border-[#27272A] focus:border-[#3B82F6]'
@@ -262,10 +262,10 @@ export function ContactForm() {
               name="service"
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] bg-[#050811]/90 border border-[#27272A] focus:border-[#3B82F6] rounded-lg transition-colors focus:outline-none cursor-pointer"
+              className="w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] bg-[#0F1930] border border-[#27272A] focus:border-[#3B82F6] rounded-lg transition-colors focus:outline-none cursor-pointer"
             >
               {CONTACT_SERVICE_OPTIONS.map((option) => (
-                <option key={option} value={option} className="bg-[#0B1220] text-[#F4F4F5]">
+                <option key={option} value={option} className="bg-[#0B1324] text-[#F4F4F5]">
                   {option}
                 </option>
               ))}
@@ -285,7 +285,7 @@ export function ContactForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Tell me about your business, goals, or any existing site or links..."
-            className="w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#050811]/90 border border-[#27272A] focus:border-[#3B82F6] rounded-lg transition-colors focus:outline-none resize-y min-h-[104px]"
+            className="w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#0F1930] border border-[#27272A] focus:border-[#3B82F6] rounded-lg transition-colors focus:outline-none resize-y min-h-[104px]"
           />
         </div>
 

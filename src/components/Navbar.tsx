@@ -46,8 +46,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#05070C]/90 backdrop-blur-md border-[#27272A]'
-          : 'bg-[#05070C]/75 backdrop-blur-sm border-[#18181B]'
+          ? 'bg-[#0A1120]/92 backdrop-blur-md border-[#1E2E4E]'
+          : 'bg-[#0B1324]/86 backdrop-blur-md border-[#1E2E4E]/80'
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
@@ -125,7 +125,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             whileTap={{ scale: 0.94 }}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#27272A] text-[#F4F4F5] hover:bg-[#141417] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#1E2E4E] text-[#F4F4F5] hover:bg-[#131F3A] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </motion.button>
@@ -147,7 +147,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            className="md:hidden border-t border-[#27272A] bg-[#050505] px-5 py-5 space-y-4"
+            className="md:hidden border-t border-[#1E2E4E] bg-[#0B1324] px-5 py-5 space-y-4"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {NAV_LINKS.map((item, idx) => {

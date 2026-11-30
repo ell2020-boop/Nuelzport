@@ -41,7 +41,7 @@ export function HeroAmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#050811] select-none"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0D1528] select-none"
     >
       {/* Layer 1: Ken Burns animated niche-friendly atelier texture with subtle pointer parallax */}
       <motion.div
@@ -64,7 +64,7 @@ export function HeroAmbientBackdrop() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-full h-full object-cover brightness-[1.06] contrast-[1.06] saturate-[1.08] will-change-transform"
+          className="w-full h-full object-cover brightness-[1.12] contrast-[1.04] saturate-[1.1] will-change-transform"
         />
       </motion.div>
 
@@ -158,8 +158,8 @@ export function HeroAmbientBackdrop() {
       />
 
       {/* Keep left headline column crisp while letting background imagery shine vividly */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050811]/72 via-[#050811]/38 to-[#0B1220]/16" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050811]/32 via-transparent to-[#050811]/74" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1324]/56 via-[#0E182E]/26 to-[#13203B]/10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1324]/22 via-transparent to-[#0D1528]/58" />
     </div>
   );
 }

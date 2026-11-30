@@ -35,8 +35,8 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
             }}
             className={`relative rounded-xl border transition-colors duration-200 overflow-hidden backdrop-blur-md ${
               isOpen
-                ? 'border-[#3B82F6]/50 bg-[#0B1220]/85 shadow-lg shadow-[#2563EB]/10'
-                : 'border-[#27272A] bg-[#080B12]/75 hover:border-[#3F3F46]'
+                ? 'border-[#3B82F6]/60 bg-[#0E182E]/95 shadow-xl shadow-black/40'
+                : 'border-[#1E2E4E] bg-[#0B1324]/92 hover:border-[#3B82F6]/45 shadow-lg shadow-black/30'
             }`}
           >
             {/* Animated left cobalt indicator on active row */}
@@ -68,13 +68,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   >
                     {item.number}
                   </span>
-                  <span
-                    className={`text-sm sm:text-base font-medium leading-snug transition-colors duration-200 ${
-                      isOpen
-                        ? 'text-[#93C5FD]'
-                        : 'text-[#60A5FA] group-hover:text-[#93C5FD]'
-                    }`}
-                  >
+                  <span className="text-sm sm:text-base font-medium leading-snug text-white transition-colors duration-200">
                     {item.question}
                   </span>
                 </div>
