@@ -37,8 +37,8 @@ import {
 const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
   'Home Services',
+  'Real Estate',
   'Health & Wellness',
-  'Hospitality',
   'One-Page Sites',
 ];
 
@@ -287,16 +287,27 @@ export default function App() {
                           <motion.button
                             type="button"
                             onClick={() => navigateToPage('home', 'works')}
-                            whileHover={{ y: -2 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={{ y: -2, scale: 1.02 }}
+                            whileTap={{ scale: 0.95 }}
                             transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                            className="cta-shimmer group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                            className="cta-glow-ring cta-shimmer group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
                           >
                             <span>Explore Selected Works</span>
-                            <ArrowRight
-                              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                              aria-hidden="true"
-                            />
+                            <motion.span
+                              animate={{ x: [0, 4, 0] }}
+                              transition={{
+                                duration: 1.4,
+                                repeat: Infinity,
+                                repeatDelay: 1.8,
+                                ease: EDITORIAL_EASE,
+                              }}
+                              className="inline-flex"
+                            >
+                              <ArrowRight
+                                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                                aria-hidden="true"
+                              />
+                            </motion.span>
                           </motion.button>
                         </RevealBlock>
                       </div>
@@ -390,7 +401,7 @@ export default function App() {
                       </RevealBlock>
                       <MaskedLineReveal delay={0.06}>
                         <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                          Concept websites built for high-trust service and hospitality brands.
+                          Selected client builds and concept websites crafted to convert.
                         </h2>
                       </MaskedLineReveal>
                     </div>
@@ -405,9 +416,10 @@ export default function App() {
                         {FILTER_CATEGORIES.map((category) => {
                           const isActive = activeCategory === category;
                           return (
-                            <button
+                            <motion.button
                               key={category}
                               type="button"
+                              whileTap={{ scale: 0.94 }}
                               onClick={() => setActiveCategory(category)}
                               className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                                 isActive
@@ -423,7 +435,7 @@ export default function App() {
                                 />
                               )}
                               <span className="relative z-10">{category}</span>
-                            </button>
+                            </motion.button>
                           );
                         })}
                       </div>
@@ -450,15 +462,16 @@ export default function App() {
                               layout: { duration: 0.38, ease: EDITORIAL_EASE },
                             }}
                             whileHover={{ y: -4 }}
+                            whileTap={{ scale: 0.985 }}
                             className={`group rounded-2xl border border-[#27272A] bg-[#080B12]/80 backdrop-blur-md overflow-hidden transition-colors duration-300 hover:border-[#3B82F6]/45 shadow-xl shadow-black/30 ${
                               isWideFeatured ? 'md:col-span-2' : ''
                             }`}
                           >
-                            <SpotlightSurface className="h-full">
+                            <SpotlightSurface className="h-full flex flex-col">
                               <button
                                 type="button"
                                 onClick={() => setSelectedProject(project)}
-                                className="w-full text-left block cursor-pointer focus-visible:outline-none"
+                                className="w-full text-left block cursor-pointer focus-visible:outline-none flex-1"
                               >
                                 <div
                                   className={`relative overflow-hidden bg-[#050505] ${
@@ -477,7 +490,7 @@ export default function App() {
                                   />
                                 </div>
 
-                                <div className="relative z-20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                                <div className="relative z-20 p-6 sm:p-8 pb-4 sm:pb-5">
                                   <div className="space-y-3 max-w-2xl">
                                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
                                       <span>{project.client}</span>
@@ -486,7 +499,25 @@ export default function App() {
                                       <span aria-hidden="true">·</span>
                                       <span className="font-mono tabular-nums">{project.year}</span>
                                       <span aria-hidden="true">·</span>
-                                      <span className="font-medium text-white">Concept</span>
+                                      <span
+                                        className={`inline-flex items-center gap-1.5 font-medium ${
+                                          project.isConcept ? 'text-white' : 'text-[#4ADE80]'
+                                        }`}
+                                      >
+                                        {!project.isConcept && (
+                                          <motion.span
+                                            aria-hidden="true"
+                                            animate={{ scale: [1, 1.45, 1], opacity: [0.65, 1, 0.65] }}
+                                            transition={{
+                                              duration: 2.2,
+                                              repeat: Infinity,
+                                              ease: 'easeInOut',
+                                            }}
+                                            className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"
+                                          />
+                                        )}
+                                        <span>{project.isConcept ? 'Concept' : 'Live Site'}</span>
+                                      </span>
                                     </div>
 
                                     <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F4F5] group-hover:text-[#60A5FA] transition-colors duration-200">
@@ -500,16 +531,60 @@ export default function App() {
                                       {project.projectFocus}
                                     </p>
                                   </div>
+                                </div>
+                              </button>
 
-                                  <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F4F4F5] group-hover:text-[#60A5FA] transition-colors whitespace-nowrap shrink-0">
-                                    <span>View Case Study</span>
+                              <div className="relative z-20 px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-wrap items-center justify-between gap-4">
+                                <motion.button
+                                  type="button"
+                                  onClick={() => setSelectedProject(project)}
+                                  whileHover={{ x: 2 }}
+                                  whileTap={{ scale: 0.94 }}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 -ml-3.5 rounded-lg text-sm font-medium text-[#F4F4F5] hover:text-[#60A5FA] hover:bg-[#141824]/70 transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                  <span>View Case Study</span>
+                                  <motion.span
+                                    animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                                    transition={{
+                                      duration: 1.5,
+                                      repeat: Infinity,
+                                      repeatDelay: 2.4,
+                                      ease: EDITORIAL_EASE,
+                                    }}
+                                    className="inline-flex"
+                                  >
                                     <ArrowUpRight
                                       className="w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
                                       aria-hidden="true"
                                     />
-                                  </div>
-                                </div>
-                              </button>
+                                  </motion.span>
+                                </motion.button>
+
+                                {project.liveUrl && (
+                                  <motion.a
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    whileHover={{ y: -1.5, scale: 1.02 }}
+                                    whileTap={{ scale: 0.94 }}
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#4ADE80] hover:text-[#86EFAC] bg-[#14532D]/20 border border-[#22C55E]/30 hover:border-[#4ADE80]/50 transition-colors whitespace-nowrap"
+                                  >
+                                    <span>Visit Live Site</span>
+                                    <motion.span
+                                      animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                                      transition={{
+                                        duration: 1.5,
+                                        repeat: Infinity,
+                                        repeatDelay: 2,
+                                        ease: EDITORIAL_EASE,
+                                      }}
+                                      className="inline-flex"
+                                    >
+                                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                    </motion.span>
+                                  </motion.a>
+                                )}
+                              </div>
                             </SpotlightSurface>
                           </motion.article>
                         );
@@ -573,15 +648,21 @@ export default function App() {
                         type="button"
                         onClick={() => navigateToPage('about', 'about')}
                         whileHover={{ x: 4 }}
-                        whileTap={{ scale: 0.97 }}
+                        whileTap={{ scale: 0.94 }}
                         transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
                         className="group inline-flex items-center gap-2 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors cursor-pointer"
                       >
                         <span>Next: About</span>
-                        <ArrowRight
-                          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
+                        <motion.span
+                          animate={{ x: [0, 4, 0] }}
+                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2, ease: EDITORIAL_EASE }}
+                          className="inline-flex"
+                        >
+                          <ArrowRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
                       </motion.button>
                     </div>
                   </div>
@@ -849,29 +930,41 @@ export default function App() {
                         type="button"
                         onClick={() => navigateToPage('home', 'services')}
                         whileHover={{ x: -4 }}
-                        whileTap={{ scale: 0.97 }}
+                        whileTap={{ scale: 0.94 }}
                         transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
                         className="group inline-flex items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors cursor-pointer"
                       >
-                        <ArrowLeft
-                          className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
-                          aria-hidden="true"
-                        />
+                        <motion.span
+                          animate={{ x: [0, -3, 0] }}
+                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
+                          className="inline-flex"
+                        >
+                          <ArrowLeft
+                            className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
                         <span>Previous: Services</span>
                       </motion.button>
                       <motion.button
                         type="button"
                         onClick={() => navigateToPage('home', 'home')}
                         whileHover={{ x: 4 }}
-                        whileTap={{ scale: 0.97 }}
+                        whileTap={{ scale: 0.94 }}
                         transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
                         className="group inline-flex items-center gap-2 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors cursor-pointer"
                       >
                         <span>Return Home</span>
-                        <ArrowRight
-                          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
+                        <motion.span
+                          animate={{ x: [0, 3, 0] }}
+                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
+                          className="inline-flex"
+                        >
+                          <ArrowRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
                       </motion.button>
                     </div>
                   </div>

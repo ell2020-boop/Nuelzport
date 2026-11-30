@@ -5,8 +5,8 @@ export type SectionId = 'home' | 'works' | 'services' | 'about' | 'guarantees' |
 export type ProjectCategory =
   | 'All Work'
   | 'Home Services'
+  | 'Real Estate'
   | 'Health & Wellness'
-  | 'Hospitality'
   | 'One-Page Sites';
 
 export interface PortfolioProject {
@@ -16,6 +16,8 @@ export interface PortfolioProject {
   category: Exclude<ProjectCategory, 'All Work'>;
   year: string;
   role: string;
+  isConcept: boolean;
+  liveUrl?: string;
   projectFocus: string;
   summary: string;
   challenge: string;
@@ -64,31 +66,61 @@ export const PROOF_METRICS = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'premier-home-renovations',
-    title: 'Premier Home Renovations & Remodeling',
-    client: 'Premier Home Renovations',
+    id: 'darian-home-services',
+    title: 'Darian Home Services — CSRA Landscaping',
+    client: 'Darian Home Services',
     category: 'Home Services',
     year: '2026',
-    role: 'Web & Lead Experience Concept',
+    role: 'Web Design & Full-Stack Build',
+    isConcept: false,
+    liveUrl: 'https://darianlandscaping.vercel.app',
     projectFocus:
-      'Designed around instant estimate requests, clear service coverage, and one-tap WhatsApp and call inquiries.',
+      'Interactive before-and-after yard slider, CSRA field photo & video gallery, and direct SMS quick-quote builder.',
     summary:
-      'A mobile-first lead generation concept built for residential remodelers and local contractors who need homeowners to trust their craft and request quotes in seconds.',
+      "A mobile-first lead-generation site for Darian Brown's CSRA landscaping business, highlighting tree pruning, hedge trimming, planting, and yard cleanups with instant Call, Text, and Messenger inquiries.",
     challenge:
-      'Home service contractors often lose local leads to cluttered websites where phone numbers are buried and visitors cannot quickly see service specialties.',
+      'Local homeowners want clear proof of real yard transformations and a fast way to request an estimate from their phone without digging through cluttered service pages.',
     approach:
-      'Positioned high-clarity kitchen and interior remodeling photography right beside prominent Request Estimate and one-tap WhatsApp actions.',
+      'Designed around warm cream and deep forest-green branding with interactive drag sliders comparing overgrown vs. cleaned-up yards, field videos, a customer story, and a pre-filled SMS quote builder.',
     deliverables: [
-      'Home Service Lead Layout',
-      'Estimate Request Flow',
-      'One-Tap WhatsApp & Call CTA',
-      'Mobile-First Build',
+      'Mobile-First Lead Site',
+      'Before & After Drag Slider',
+      'Field Photo & Video Gallery',
+      'SMS Quick Quote Builder',
     ],
-    image: '/src/assets/images/work_home_services_1795574871881.jpg',
+    image: '/src/assets/images/darian_poolside_real.jpg',
     imageAlt:
-      'Concept website for Premier Home Renovations displayed on a studio monitor showing remodeling services and quote actions',
+      'Real landscaping photo from Darian Home Services showing poolside hedge trimming beside a stone waterfall',
     aspectClass: 'aspect-[16/9]',
     featured: true,
+  },
+  {
+    id: 'killingsworth-homes',
+    title: 'Killingsworth Homes — Architectural Real Estate',
+    client: 'Killingsworth Homes',
+    category: 'Real Estate',
+    year: '2026',
+    role: 'Web Design & Frontend Build',
+    isConcept: false,
+    liveUrl: 'https://killingsworthhomes.vercel.app',
+    projectFocus:
+      'Curated architectural residence showcase, principal-led advisory overview, and direct tour & 15-minute call booking.',
+    summary:
+      'An editorial architectural real estate and waterfront advisory website for Shaunda Killingsworth serving buyers and sellers across Sarasota, Winter Park, Longboat Key, and Naples, Florida.',
+    challenge:
+      'Independent luxury real estate advisors need an intentional, calm digital presence that highlights architectural curation and principal-led representation rather than a crowded brokerage template.',
+    approach:
+      'Crafted a minimalist light-stone gallery aesthetic pairing clean geometric typography with selected Florida residences, a transparent advisory workflow, and direct tour and call scheduling.',
+    deliverables: [
+      'Architectural Real Estate UI',
+      'Curated Residence Showcase',
+      'Principal-Led Advisory Flow',
+      'Direct Tour & Call Booking',
+    ],
+    image: '/src/assets/images/killingsworth_hero_real.jpg',
+    imageAlt:
+      'Real architectural Florida coastal residence photo from Killingsworth Homes showing board-formed concrete, travertine terrace, and infinity pool',
+    aspectClass: 'aspect-[4/3]',
   },
   {
     id: 'lumina-wellness-clinic',
@@ -97,6 +129,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Health & Wellness',
     year: '2026',
     role: 'Brand & Booking UX Concept',
+    isConcept: true,
     projectFocus:
       'Structured for calm patient confidence, clear treatment offerings, and frictionless consultation scheduling.',
     summary:
@@ -117,38 +150,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'the-luna-lodge',
-    title: 'The Luna Lodge Boutique Hotel & Lounge',
-    client: 'The Luna Lodge',
-    category: 'Hospitality',
-    year: '2025',
-    role: 'Hospitality Web Concept',
-    projectFocus:
-      'Single-venue hospitality showcase crafted to drive direct room reservations and dining table bookings.',
-    summary:
-      'An editorial single-location hospitality concept designed for an intimate boutique hotel and candlelit dining lounge to turn guest curiosity into direct bookings.',
-    challenge:
-      'Independent boutique hotels and dining venues often rely on third-party platforms instead of an atmospheric site that invites direct stays and table reservations.',
-    approach:
-      'Combined warm interior atmosphere with clear Stay and Dine navigation and immediate Reserve Stay and Book a Table actions.',
-    deliverables: [
-      'Single-Venue Hospitality Site',
-      'Stay & Dining Navigation',
-      'Direct Reservation Flow',
-      'Responsive Mobile Layout',
-    ],
-    image: '/src/assets/images/work_boutique_hospitality_1795574873165.jpg',
-    imageAlt:
-      'Concept website for The Luna Lodge single-location boutique hotel and dining lounge shown on a tablet',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
     id: 'eliza-reed-consultancy',
     title: 'Eliza Reed Advisory One-Page Site',
     client: 'Eliza Reed Consultancy',
     category: 'One-Page Sites',
     year: '2026',
     role: 'One-Page Site Concept',
+    isConcept: true,
     projectFocus:
       'Focused single-page architecture delivering immediate credibility, a clear 3-step overview, and direct contact.',
     summary:

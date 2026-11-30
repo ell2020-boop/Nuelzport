@@ -101,16 +101,22 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <motion.button
             type="button"
             onClick={() => handleSelect('about', 'contact')}
-            whileHover={{ y: -1.5 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ y: -1.5, scale: 1.02 }}
+            whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-            className="cta-shimmer group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="cta-glow-ring cta-shimmer group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>Start a Project</span>
-            <ArrowUpRight
-              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
+            <motion.span
+              animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
+              className="inline-flex"
+            >
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </motion.span>
           </motion.button>
 
           <motion.button
@@ -167,14 +173,21 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 );
               })}
             </nav>
-            <button
+            <motion.button
               type="button"
               onClick={() => handleSelect('about', 'contact')}
-              className="cta-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              whileTap={{ scale: 0.96 }}
+              className="cta-glow-ring cta-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+              <motion.span
+                animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2, ease: EDITORIAL_EASE }}
+                className="inline-flex"
+              >
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </motion.span>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -68,7 +68,9 @@ export function CaseStudyModal({
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">{project.year}</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-medium text-white">Concept</span>
+                <span className={`font-medium ${project.isConcept ? 'text-white' : 'text-[#4ADE80]'}`}>
+                  {project.isConcept ? 'Concept' : 'Live Site'}
+                </span>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -116,12 +118,12 @@ export function CaseStudyModal({
                 transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                 className="p-6 sm:p-8 space-y-8"
               >
-                <div className="overflow-hidden rounded-xl border border-[#27272A] bg-[#050505]">
+                <div className="h-64 sm:h-96 overflow-hidden rounded-xl border border-[#27272A] bg-[#050505]">
                   <ResilientImage
                     src={project.image}
                     alt={project.imageAlt}
                     title={project.title}
-                    className="w-full h-64 sm:h-96 object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
@@ -143,7 +145,9 @@ export function CaseStudyModal({
                       <div className="text-sm font-medium text-[#F4F4F5]">{project.role}</div>
                     </div>
                     <div>
-                      <div className="text-xs text-[#71717A] mb-1">Concept Focus</div>
+                      <div className="text-xs text-[#71717A] mb-1">
+                        {project.isConcept ? 'Concept Focus' : 'Project Focus'}
+                      </div>
                       <div className="text-sm font-medium text-[#60A5FA]">
                         {project.projectFocus}
                       </div>
@@ -181,19 +185,60 @@ export function CaseStudyModal({
                     </div>
                   </div>
 
-                  <motion.button
-                    type="button"
-                    onClick={() => onInquireSimilar(project)}
-                    whileHover={{ y: -1.5 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="cta-shimmer group inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>Inquire About Similar Work</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </motion.button>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    {project.liveUrl && (
+                      <motion.a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ y: -1.5, scale: 1.02 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#F4F4F5] bg-[#141824] hover:bg-[#1E2436] border border-[#27272A] hover:border-[#4ADE80]/40 rounded-lg transition-colors whitespace-nowrap"
+                      >
+                        <span>Visit Live Site</span>
+                        <motion.span
+                          animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            repeatDelay: 2.1,
+                            ease: EDITORIAL_EASE,
+                          }}
+                          className="inline-flex"
+                        >
+                          <ArrowUpRight
+                            className="w-4 h-4 text-[#4ADE80] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
+                      </motion.a>
+                    )}
+
+                    <motion.button
+                      type="button"
+                      onClick={() => onInquireSimilar(project)}
+                      whileHover={{ y: -1.5, scale: 1.02 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="cta-glow-ring cta-shimmer group inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Inquire About Similar Work</span>
+                      <motion.span
+                        animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          repeatDelay: 2.1,
+                          ease: EDITORIAL_EASE,
+                        }}
+                        className="inline-flex"
+                      >
+                        <ArrowUpRight
+                          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </motion.span>
+                    </motion.button>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>

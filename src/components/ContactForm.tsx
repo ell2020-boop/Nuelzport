@@ -350,10 +350,10 @@ export function ContactForm() {
         <motion.button
           type="submit"
           disabled={status === 'submitting'}
-          whileHover={status === 'submitting' ? undefined : { y: -2 }}
-          whileTap={status === 'submitting' ? undefined : { scale: 0.98 }}
+          whileHover={status === 'submitting' ? undefined : { y: -2, scale: 1.01 }}
+          whileTap={status === 'submitting' ? undefined : { scale: 0.96 }}
           transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-          className="cta-shimmer w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-65 disabled:cursor-not-allowed rounded-lg transition-colors duration-150 cursor-pointer"
+          className="cta-glow-ring cta-shimmer w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-65 disabled:cursor-not-allowed rounded-lg transition-colors duration-150 cursor-pointer"
         >
           {status === 'submitting' ? (
             <>
@@ -362,7 +362,13 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" aria-hidden="true" />
+              <motion.span
+                animate={{ x: [0, 2.5, 0], y: [0, -1.5, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
+                className="inline-flex"
+              >
+                <Send className="w-4 h-4" aria-hidden="true" />
+              </motion.span>
               <span>Send Message</span>
             </>
           )}

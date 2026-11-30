@@ -7,6 +7,7 @@ interface ResilientImageProps {
   title?: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  ambientMotion?: boolean;
 }
 
 export function ResilientImage({
@@ -15,6 +16,7 @@ export function ResilientImage({
   title,
   className = '',
   loading = 'eager',
+  ambientMotion = true,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -32,13 +34,23 @@ export function ResilientImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={loading}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div className="relative w-full h-full overflow-hidden">
+      <div className={`w-full h-full ${ambientMotion ? 'animate-image-kenburns' : ''}`}>
+        <img
+          src={src}
+          alt={alt}
+          loading={loading}
+          referrerPolicy="no-referrer"
+          onError={() => setHasError(true)}
+          className={className}
+        />
+      </div>
+      {ambientMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/16 to-transparent animate-image-sheen"
+        />
+      )}
+    </div>
   );
 }

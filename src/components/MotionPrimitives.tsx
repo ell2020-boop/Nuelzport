@@ -236,8 +236,13 @@ export function TiltMediaFrame({ children, className = '' }: TiltMediaFrameProps
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96, y: 16 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.75, delay: 0.14, ease: EDITORIAL_EASE }}
+      animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+      transition={{
+        opacity: { duration: 0.75, delay: 0.14, ease: EDITORIAL_EASE },
+        scale: { duration: 0.75, delay: 0.14, ease: EDITORIAL_EASE },
+        y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
+      }}
+      whileTap={{ scale: 0.985 }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -252,8 +257,12 @@ export function TiltMediaFrame({ children, className = '' }: TiltMediaFrameProps
       <motion.div
         aria-hidden="true"
         style={{ background: sheenBackground }}
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.28 }}
+        animate={{ opacity: isHovered ? 1 : [0.16, 0.36, 0.16] }}
+        transition={
+          isHovered
+            ? { duration: 0.28 }
+            : { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }
+        }
         className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]"
       />
     </motion.div>

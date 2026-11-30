@@ -76,9 +76,66 @@
   animation: ambient-glow-drift 9s ease-in-out infinite;
 }
 
+@keyframes image-kenburns {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.01);
+  }
+  35% {
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.065);
+  }
+  70% {
+    transform: translate3d(1.1%, 0.7%, 0) scale(1.045);
+  }
+}
+
+.animate-image-kenburns {
+  animation: image-kenburns 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes image-sheen-sweep {
+  0%, 55% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(165%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-image-sheen {
+  animation: image-sheen-sweep 7.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cta-auto-sweep {
+  0%, 52% {
+    transform: translate3d(-140%, 0, 0);
+  }
+  82%, 100% {
+    transform: translate3d(140%, 0, 0);
+  }
+}
+
+@keyframes cta-glow-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.02);
+  }
+}
+
 .cta-shimmer {
   position: relative;
   overflow: hidden;
+  box-shadow: 0 8px 26px -6px rgba(37, 99, 235, 0.45);
 }
 
 .cta-shimmer::after {
@@ -87,17 +144,36 @@
   inset: 0;
   background: linear-gradient(
     110deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 75%
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
   );
-  transform: translate3d(-130%, 0, 0);
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(-140%, 0, 0);
+  animation: cta-auto-sweep 4.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   pointer-events: none;
 }
 
-.cta-shimmer:hover::after {
-  transform: translate3d(130%, 0, 0);
+.cta-shimmer:hover::after,
+.cta-shimmer:active::after {
+  animation: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(140%, 0, 0);
+}
+
+.cta-glow-ring {
+  position: relative;
+}
+
+.cta-glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(96, 165, 250, 0.55), rgba(37, 99, 235, 0.2), rgba(147, 197, 253, 0.5));
+  z-index: -1;
+  filter: blur(8px);
+  animation: cta-glow-breathe 3.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,12 +182,16 @@
   }
 
   .animate-editorial-marquee,
-  .animate-ambient-glow {
+  .animate-ambient-glow,
+  .animate-image-kenburns,
+  .animate-image-sheen {
     animation: none;
   }
 
-  .cta-shimmer::after {
+  .cta-shimmer::after,
+  .cta-glow-ring::before {
     display: none;
+    animation: none;
   }
 
   *,
