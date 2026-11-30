@@ -345,7 +345,7 @@ export default function App() {
                                 alt="High-end residential home service website displayed on a studio monitor"
                                 title="Home Service Website Preview"
                                 ambientMotion={false}
-                                className="w-full h-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-105 will-change-transform"
+                                className="w-full h-full object-cover brightness-[1.16] contrast-[1.03] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-[1.22] will-change-transform"
                               />
                             </motion.div>
                             <div
@@ -354,7 +354,7 @@ export default function App() {
                             />
                             <div
                               aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1528]/75 via-transparent to-[#3B82F6]/15 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1528]/52 via-transparent to-[#60A5FA]/12 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                             />
                             <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#E4E4E7]">
                               <span>{DESIGNER_PROFILE.availability}</span>

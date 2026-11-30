@@ -64,7 +64,7 @@ export function HeroAmbientBackdrop() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-full h-full object-cover brightness-[1.12] contrast-[1.04] saturate-[1.1] will-change-transform"
+          className="w-full h-full object-cover brightness-[1.2] contrast-[1.04] saturate-[1.1] will-change-transform"
         />
       </motion.div>
 
@@ -158,8 +158,8 @@ export function HeroAmbientBackdrop() {
       />
 
       {/* Keep left headline column crisp while letting background imagery shine vividly */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1324]/56 via-[#0E182E]/26 to-[#13203B]/10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1324]/22 via-transparent to-[#0D1528]/58" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1324]/48 via-[#0E182E]/22 to-[#13203B]/8" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1324]/18 via-transparent to-[#0D1528]/50" />
     </div>
   );
 }
