@@ -43,8 +43,8 @@ const FILTER_CATEGORIES: ProjectCategory[] = [
 ];
 
 const PAGE_TITLES: Record<PageId, string> = {
-  home: 'Fortune Allwell — Web Designer for Businesses & Brands',
-  about: 'About — Fortune Allwell',
+  home: 'FlameFix — Web Design for Businesses & Brands',
+  about: 'About — FlameFix',
 };
 
 function parseHashToRoute(hash: string): { page: PageId; section: SectionId } {
@@ -252,15 +252,15 @@ export default function App() {
                 >
                   <HeroAmbientBackdrop />
 
-                  <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
-                    <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-                      {/* Left Column: Typographic Hierarchy */}
-                      <div className="lg:col-span-7 flex flex-col justify-between py-2">
-                        <div className="space-y-6">
+                  <div className="relative z-10 max-w-[1360px] w-full mx-auto px-5 sm:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+                    <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+                      {/* Left Half (50%): Business Outcomes & Conversion Focus */}
+                      <div className="flex flex-col justify-between py-2">
+                        <div className="space-y-5">
                           <RevealBlock immediate y={14} delay={0.02}>
-                            <p className="text-sm font-medium text-[#A1A1AA]">
+                            <p className="text-sm font-medium text-[#CBD5E1]">
                               <span>{DESIGNER_PROFILE.title}</span>
-                              <span className="mx-2 text-[#52525B]" aria-hidden="true">
+                              <span className="mx-2 text-[#64748B]" aria-hidden="true">
                                 ·
                               </span>
                               <span>{DESIGNER_PROFILE.location}</span>
@@ -268,22 +268,75 @@ export default function App() {
                           </RevealBlock>
 
                           <MaskedLineReveal immediate delay={0.08}>
-                            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#F4F4F5] max-w-2xl">
-                              High-converting websites for home service, health, wellness and
-                              hospitality brands.
+                            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#F4F4F5] max-w-xl">
+                              High-converting websites for business, home service, health,
+                              wellness and hospitality brands.
                             </h1>
                           </MaskedLineReveal>
 
                           <RevealBlock immediate y={16} delay={0.16}>
-                            <p className="text-base sm:text-lg leading-relaxed text-[#D4D4D8] max-w-xl">
-                              I build fast, mobile-first websites and focused one-page sites that
+                            <p className="text-base sm:text-lg leading-relaxed text-[#E2E8F0] max-w-xl">
+                              We build fast, mobile-first websites and focused one-page sites that
                               build instant trust and turn visitors into direct calls, bookings,
-                              emails and WhatsApp inquiries.
+                              emails and WhatsApp inquiries for your business.
                             </p>
+                          </RevealBlock>
+
+                          {/* Core Client Outcomes Focus */}
+                          <RevealBlock immediate y={16} delay={0.2}>
+                            <div className="pt-4 border-t border-[#1E2E4E]/90 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
+                              <motion.div
+                                whileHover={{ y: -2 }}
+                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                                className="space-y-1"
+                              >
+                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
+                                  01. Outcome
+                                </div>
+                                <div className="text-sm font-semibold text-[#F4F4F5]">
+                                  More Calls &amp; Quotes
+                                </div>
+                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                  Built around direct inquiry forms and tap-to-call actions.
+                                </p>
+                              </motion.div>
+
+                              <motion.div
+                                whileHover={{ y: -2 }}
+                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                                className="space-y-1"
+                              >
+                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
+                                  02. Outcome
+                                </div>
+                                <div className="text-sm font-semibold text-[#F4F4F5]">
+                                  Instant Bookings
+                                </div>
+                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                  Seamless WhatsApp, email, and calendar scheduling on phones.
+                                </p>
+                              </motion.div>
+
+                              <motion.div
+                                whileHover={{ y: -2 }}
+                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                                className="space-y-1"
+                              >
+                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
+                                  03. Outcome
+                                </div>
+                                <div className="text-sm font-semibold text-[#F4F4F5]">
+                                  Fast 3–7 Day Launch
+                                </div>
+                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                  Clean, responsive HTML &amp; modern code ready to convert.
+                                </p>
+                              </motion.div>
+                            </div>
                           </RevealBlock>
                         </div>
 
-                        <RevealBlock immediate y={16} delay={0.24} className="mt-10 flex flex-wrap items-center gap-4">
+                        <RevealBlock immediate y={16} delay={0.26} className="mt-8 flex flex-wrap items-center gap-4">
                           <motion.button
                             type="button"
                             onClick={() => navigateToPage('home', 'works')}
@@ -312,8 +365,8 @@ export default function App() {
                         </RevealBlock>
                       </div>
 
-                      {/* Right Column: Clean Website Preview Visual with Continuous Loop Motion */}
-                      <div className="lg:col-span-5">
+                      {/* Right Half (50%): Office Desk with Laptop Building Sites in HTML Code */}
+                      <div className="flex flex-col">
                         <motion.div
                           animate={{
                             y: [0, -10, 0],
@@ -326,7 +379,7 @@ export default function App() {
                           }}
                           className="h-full will-change-transform"
                         >
-                          <TiltMediaFrame className="group relative h-80 sm:h-[420px] lg:h-full min-h-[380px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/65 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
+                          <TiltMediaFrame className="group relative h-80 sm:h-[440px] lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/65 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                             <motion.div
                               animate={{
                                 scale: [1.02, 1.11, 1.05, 1.02],
@@ -341,11 +394,11 @@ export default function App() {
                               className="w-full h-full will-change-transform"
                             >
                               <ResilientImage
-                                src="/src/assets/images/hero_home_service_website_1795569770291.jpg"
-                                alt="High-end residential home service website displayed on a studio monitor"
-                                title="Home Service Website Preview"
+                                src="/src/assets/images/hero_office_laptop_html_1796236063249.jpg"
+                                alt="Modern agency office desk with a laptop open displaying HTML code alongside a live website layout preview"
+                                title="Building Websites with Clean HTML Code"
                                 ambientMotion={false}
-                                className="w-full h-full object-cover brightness-[1.16] contrast-[1.03] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-[1.22] will-change-transform"
+                                className="w-full h-full object-cover brightness-[1.1] contrast-[1.04] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-[1.16] will-change-transform"
                               />
                             </motion.div>
                             <div
@@ -354,11 +407,13 @@ export default function App() {
                             />
                             <div
                               aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1528]/52 via-transparent to-[#60A5FA]/12 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091020]/70 via-transparent to-[#60A5FA]/10 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                             />
-                            <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#E4E4E7]">
+                            <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#F1F5F9]">
                               <span>{DESIGNER_PROFILE.availability}</span>
-                              <span className="font-mono tabular-nums text-[#60A5FA]">2026 Portfolio</span>
+                              <span className="font-mono tabular-nums text-[#60A5FA]">
+                                FlameFix Webs
+                              </span>
                             </div>
                           </TiltMediaFrame>
                         </motion.div>
@@ -404,6 +459,8 @@ export default function App() {
                   <div className="animate-editorial-marquee text-xs sm:text-sm tracking-wide text-[#94A3B8]">
                     {[0, 1].map((loopIdx) => (
                       <div key={loopIdx} className="flex items-center gap-8 pr-8 whitespace-nowrap">
+                        <span>Business Websites</span>
+                        <span className="text-[#3F3F46]">·</span>
                         <span>Home Service Websites</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Health &amp; Wellness Studios</span>
@@ -414,7 +471,7 @@ export default function App() {
                         <span className="text-[#3F3F46]">·</span>
                         <span>One-Tap WhatsApp &amp; Call Setup</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>Fortune Allwell Studio</span>
+                        <span>FlameFix Web Design</span>
                         <span className="text-[#3F3F46]">·</span>
                       </div>
                     ))}
@@ -729,8 +786,8 @@ export default function App() {
                       <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                         <ResilientImage
                           src="/assets/aistudio/668901_f28459b2.png"
-                          alt="Portrait of web designer Fortune Allwell"
-                          title="Fortune Allwell"
+                          alt="Portrait of Fortune Allwell, CEO of FlameFix Web Design"
+                          title="Fortune Allwell — CEO, FlameFix Web Design"
                           className="w-full h-full object-cover object-top transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.05] group-hover:brightness-105 will-change-transform"
                         />
                         <div
@@ -744,21 +801,24 @@ export default function App() {
                     <div className="lg:col-span-7 flex flex-col justify-between space-y-10">
                       <div className="space-y-5">
                         <RevealBlock immediate y={12} delay={0.02}>
-                          <p className="text-xs font-medium text-[#60A5FA]">About</p>
+                          <p className="text-xs font-medium text-[#60A5FA]">
+                            About · {DESIGNER_PROFILE.agencyName}
+                          </p>
                         </RevealBlock>
                         <MaskedLineReveal immediate delay={0.08}>
                           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                            Helping home service, hospitality, health &amp; wellness brands turn visitors into clients.
+                            Helping business, home service, hospitality, health &amp; wellness brands turn visitors into clients.
                           </h1>
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
-                            Over the past two years, I have focused on crafting fast, mobile-first
-                            websites for home service businesses, health and wellness studios,
-                            single-venue hospitality brands such as boutique hotels, restaurants, and
-                            lounges, and professionals who need a sharp one-page site. Every layout is
-                            built to earn immediate trust and guide visitors straight into a call,
-                            booking, or WhatsApp message.
+                            Led by {DESIGNER_PROFILE.founderName}, CEO of {DESIGNER_PROFILE.agencyName},
+                            we have spent the past two years crafting fast, mobile-first websites for
+                            business brands, home service companies, health and wellness
+                            studios, single-venue hospitality brands such as boutique hotels,
+                            restaurants, and lounges, and professionals who need a sharp one-page
+                            site. Every layout we build is engineered to earn immediate trust and
+                            guide visitors straight into a call, booking, or WhatsApp message.
                           </p>
                         </RevealBlock>
                       </div>
@@ -939,9 +999,9 @@ export default function App() {
                         </MaskedLineReveal>
                         <RevealBlock y={16} delay={0.12}>
                           <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
-                            Whether you run a home service business, clinic, wellness brand,
-                            hospitality venue, or need a focused one-page site, reach out to discuss
-                            your website.
+                            Whether you run a growing business, home service company, clinic,
+                            wellness brand, hospitality venue, or need a focused one-page site,
+                            reach out to discuss your website.
                           </p>
                         </RevealBlock>
                       </div>
@@ -952,7 +1012,7 @@ export default function App() {
 
                       <RevealBlock y={10} delay={0.2}>
                         <p className="text-center text-sm text-[#A1A1AA]">
-                          I respond within 4 hours.
+                          We respond within 4 hours.
                         </p>
                       </RevealBlock>
                     </div>
@@ -1010,7 +1070,7 @@ export default function App() {
         <footer className="border-t border-[#1E293B] bg-[#0D1528]/85 backdrop-blur-md">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
             <div>
-              © <span className="tabular-nums">2026</span> {DESIGNER_PROFILE.name}. All rights reserved.
+              © <span className="tabular-nums">2026</span> {DESIGNER_PROFILE.agencyName}. All rights reserved.
             </div>
 
             <div className="flex items-center gap-6">

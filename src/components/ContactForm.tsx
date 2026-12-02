@@ -8,6 +8,7 @@ const FORMSUBMIT_FORM_ID = '746ccf9241c7382ba2cf40814ca7f47e';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_FORM_ID}`;
 
 const CONTACT_SERVICE_OPTIONS = [
+  'Business Websites',
   'Home Service Lead Websites',
   'Health Websites',
   'Wellness Websites',
@@ -141,7 +142,7 @@ export function ContactForm() {
             Request a quote or live preview
           </h3>
           <p className="text-xs sm:text-sm text-[#A1A1AA]">
-            Share a few details below and I will follow up directly.
+            Share a few details below and we will follow up directly.
           </p>
         </div>
 
@@ -284,7 +285,7 @@ export function ContactForm() {
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell me about your business, goals, or any existing site or links..."
+            placeholder="Tell us about your business, goals, or any existing site or links..."
             className="w-full px-3.5 py-2.5 text-sm text-[#F4F4F5] placeholder-[#71717A] bg-[#0F1930] border border-[#27272A] focus:border-[#3B82F6] rounded-lg transition-colors focus:outline-none resize-y min-h-[104px]"
           />
         </div>

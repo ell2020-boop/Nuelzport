@@ -49,8 +49,11 @@ export interface ProcessStep {
 }
 
 export const DESIGNER_PROFILE = {
-  name: 'Fortune Allwell',
-  title: 'Web Designer for Businesses & Brands',
+  name: 'FlameFix',
+  agencyName: 'FlameFix Web Design',
+  founderName: 'Fortune Allwell',
+  founderRole: 'CEO, FlameFix Web Design',
+  title: 'FlameFix Web Design · Fortune Allwell, CEO',
   whatsappUrl: 'https://wa.me/+2348144771422',
   whatsappDisplay: '+234 814 477 1422',
   location: 'Remote Worldwide',
@@ -58,8 +61,8 @@ export const DESIGNER_PROFILE = {
 };
 
 export const PROOF_METRICS = [
-  { value: '2+', label: 'Years Designing', context: 'Home services, One-page, Hospitality, Health & Wellness sites' },
-  { value: '3', label: 'Core Niches', context: 'Home services, Hospitality & One-page sites' },
+  { value: '2+', label: 'Years Designing', context: 'Business, Home services, One-page, Hospitality, Health & Wellness sites' },
+  { value: '5', label: 'Core Niches', context: 'Business, Home services, Hospitality, Health & One-page sites' },
   { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
   { value: '100%', label: 'Mobile-First Builds', context: 'One-Tap Call, WhatsApp, Email & Contact Form' },
 ];
@@ -181,9 +184,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const SERVICES: ServiceOffering[] = [
   {
     index: '01.',
-    title: 'Home Service Lead Websites',
+    title: 'Business & Home Service Websites',
     description:
-      'Mobile-first sites for contractors, home remodelers, and local service businesses built to generate calls, quote requests, and WhatsApp leads.',
+      'Mobile-first sites for growing businesses, contractors, home remodelers, and local service providers built to generate calls, quote requests, and WhatsApp leads.',
   },
   {
     index: '02.',
@@ -234,7 +237,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Scope & Structure',
     detail:
-      'Map your core services, booking flow, and direct contact goals for home services, wellness clinics, single-venue hospitality, or one-page sites.',
+      'Map your core services, booking flow, and direct contact goals for business, home services, wellness clinics, single-venue hospitality, or one-page sites.',
   },
   {
     step: '02',
@@ -260,7 +263,7 @@ export interface FaqItem {
 export const TOOLKIT_GROUPS = [
   {
     label: 'Core Focus Areas',
-    items: ['Home Services', 'Health & Wellness', 'Boutique Hotels & Dining', 'One-Page Sites'],
+    items: ['Business', 'Home Services', 'Health & Wellness', 'Boutique Hotels & Dining', 'One-Page Sites'],
   },
   {
     label: 'Design & Build Stack',
@@ -275,7 +278,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'I already get customers through Instagram, Google Maps, or word of mouth. Why do I need a website?',
     answer:
-      "Social media and directories help people discover you, but a dedicated website closes the deal. When someone searches for a contractor, clinic, spa, or boutique hotel, a clean, fast website proves you are established, answers their key questions in seconds, and gives them one-tap WhatsApp, Call, or Booking buttons without getting distracted by competitors' feeds.",
+      "Social media and directories help people discover you, but a dedicated website closes the deal. When someone searches for a local business, contractor, clinic, spa, or boutique hotel, a clean, fast website proves you are established, answers their key questions in seconds, and gives them one-tap WhatsApp, Call, or Booking buttons without getting distracted by competitors' feeds.",
   },
   {
     id: 'faq-2',
@@ -283,7 +286,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'Will my website actually bring in more calls, quotes, or bookings or just sit there looking pretty?',
     answer:
-      'Every site I build is structured around action, not decoration. From clear service breakdowns and trust signals to prominent Request a Quote, Book an Appointment, or Reserve Now buttons on mobile, your visitors always have a direct, effortless way to reach you.',
+      'Every site we build is structured around action, not decoration. From clear service breakdowns and trust signals to prominent Request a Quote, Book an Appointment, or Reserve Now buttons on mobile, your visitors always have a direct, effortless way to reach you.',
   },
   {
     id: 'faq-3',
@@ -291,7 +294,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'Is a one-page website enough for my business, or do I need a multi-page site?',
     answer:
-      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for treatments, menus, rooms, or service areas, we can build a clean multi-page layout instead.',
+      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for projects, treatments, menus, rooms, or service areas, we can build a clean multi-page layout instead.',
   },
   {
     id: 'faq-4',
@@ -305,14 +308,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     number: '05',
     question: 'Can you connect my existing booking system, WhatsApp, or contact forms?',
     answer:
-      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, OpenTable/reservation links, or prefer direct WhatsApp and phone inquiries, I integrate your preferred contact path cleanly into the site.',
+      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, OpenTable/reservation links, or prefer direct WhatsApp and phone inquiries, we integrate your preferred contact path cleanly into the site.',
   },
   {
     id: 'faq-6',
     number: '06',
     question: "What if I don't have professional photos or written copy ready yet?",
     answer:
-      "You don't need to have everything figured out before we start. I help structure and refine your messaging so it speaks clearly to your ideal clients, and I can build out a clean layout using your existing photos (or curated placeholders while you gather new ones).",
+      "You don't need to have everything figured out before we start. We help structure and refine your messaging so it speaks clearly to your ideal clients, and we can build out a clean layout using your existing photos (or curated placeholders while you gather new ones).",
   },
   {
     id: 'faq-7',
@@ -326,6 +329,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     number: '08',
     question: 'How do we get started without risking money upfront?',
     answer:
-      'Send over your business name, what you offer, and any links or photos you already have. I can put together a live preview so you can test the look, speed, and mobile experience on your own phone before committing to launch.',
+      'Send over your business name, what you offer, and any links or photos you already have. We can put together a live preview so you can test the look, speed, and mobile experience on your own phone before committing to launch.',
   },
 ];

@@ -49,22 +49,22 @@ export function HeroAmbientBackdrop() {
         className="absolute -inset-8 will-change-transform"
       >
         <motion.img
-          src="/src/assets/images/hero_niche_atelier_1795576887240.jpg"
+          src="/src/assets/images/hero_office_backdrop_1796236063146.jpg"
           alt=""
           referrerPolicy="no-referrer"
-          initial={{ scale: 1.08, opacity: 0.82 }}
+          initial={{ scale: 1.08, opacity: 0.78 }}
           animate={{
             scale: [1.05, 1.15, 1.09, 1.05],
             x: [0, -24, 16, 0],
             y: [0, -14, 10, 0],
-            opacity: [0.82, 0.94, 0.88, 0.82],
+            opacity: [0.76, 0.9, 0.82, 0.76],
           }}
           transition={{
             duration: 22,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-full h-full object-cover brightness-[1.2] contrast-[1.04] saturate-[1.1] will-change-transform"
+          className="w-full h-full object-cover brightness-[0.95] contrast-[1.06] saturate-[1.06] will-change-transform"
         />
       </motion.div>
 
@@ -157,9 +157,9 @@ export function HeroAmbientBackdrop() {
         className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#60A5FA]/50 to-transparent"
       />
 
-      {/* Keep left headline column crisp while letting background imagery shine vividly */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1324]/48 via-[#0E182E]/22 to-[#13203B]/8" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1324]/18 via-transparent to-[#0D1528]/50" />
+      {/* Balanced dark slate-navy scrim keeps outcomes copy legible while letting the bright studio office shine */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#091020]/86 via-[#0C162B]/66 to-[#101E3A]/34" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A1222]/45 via-[#0B1426]/25 to-[#0D1528]/78" />
     </div>
   );
 }
