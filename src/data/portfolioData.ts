@@ -11,7 +11,6 @@ export type SectionId = 'home' | 'works' | 'services' | 'about' | 'guarantees' |
 export type ProjectCategory =
   | 'All Work'
   | 'Business'
-  | 'Real Estate'
   | 'Hospitality'
   | 'Health & Wellness'
   | 'One-Page Sites';
@@ -74,7 +73,7 @@ export const PROOF_METRICS = [
   {
     value: '2+',
     label: 'Years Designing',
-    context: 'Business, Real Estate, Hospitality, Health & Wellness',
+    context: 'Business, Hospitality, Health & Wellness websites',
   },
   {
     value: '10+',
@@ -118,25 +117,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'killingsworth-homes',
-    title: 'Killingsworth Homes — Architectural Real Estate',
+    title: 'Killingsworth Homes — Architectural Property Showcase',
     client: 'Killingsworth Homes',
-    category: 'Real Estate',
+    category: 'Business',
     year: '2026',
     role: 'Web Design & Frontend Build',
     isConcept: false,
     liveUrl: 'https://killingsworthhomes.vercel.app',
     projectFocus:
-      'Curated architectural residence showcase, principal-led advisory overview, and direct tour & 15-minute call booking.',
+      'Curated architectural residence showcase, principal-led overview, and direct tour & 15-minute call booking.',
     summary:
-      'An editorial architectural real estate and waterfront advisory website for Shaunda Killingsworth serving buyers and sellers across Sarasota, Winter Park, Longboat Key, and Naples, Florida.',
+      'An editorial architectural homes and waterfront showcase website for Shaunda Killingsworth serving buyers and sellers across Sarasota, Winter Park, Longboat Key, and Naples, Florida.',
     challenge:
-      'Independent luxury real estate advisors need an intentional, calm digital presence that highlights architectural curation and principal-led representation rather than a crowded brokerage template.',
+      'Independent luxury home businesses need an intentional, calm digital presence that highlights architectural curation and personal representation rather than a crowded brokerage template.',
     approach:
-      'Crafted a minimalist light-stone gallery aesthetic pairing clean geometric typography with selected Florida residences, a transparent advisory workflow, and direct tour and call scheduling.',
+      'Crafted a minimalist light-stone gallery aesthetic pairing clean geometric typography with selected Florida residences, a transparent client workflow, and direct tour and call scheduling.',
     deliverables: [
-      'Architectural Real Estate UI',
+      'Editorial Architecture UI',
       'Curated Residence Showcase',
-      'Principal-Led Advisory Flow',
+      'Principal-Led Client Flow',
       'Direct Tour & Call Booking',
     ],
     image: killingsworthHeroImg,
@@ -239,9 +238,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const SERVICES: ServiceOffering[] = [
   {
     index: '01.',
-    title: 'Business & Real Estate Websites',
+    title: 'Business Lead Websites',
     description:
-      'Mobile-first sites for growing businesses, real estate advisors, contractors, and local service providers built to generate direct quote requests and client inquiries.',
+      'Mobile-first sites for growing businesses, contractors, and local service providers built to generate direct quote requests and client inquiries.',
   },
   {
     index: '02.',
@@ -269,7 +268,7 @@ export const SERVICE_GUARANTEES: GuaranteeCard[] = [
     step: '02',
     title: 'Mobile-First Design',
     detail:
-      'Most local service, real estate, wellness, and dining searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
+      'Most local service, wellness, and dining searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
     highlight: 'Built for phone screens first',
   },
   {
@@ -286,7 +285,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Scope & Structure',
     detail:
-      'Map your core services, booking flow, and direct contact goals for business, real estate, wellness clinics, hospitality, or one-page sites.',
+      'Map your core services, booking flow, and direct contact goals for business, wellness clinics, hospitality, or one-page sites.',
   },
   {
     step: '02',
@@ -312,7 +311,7 @@ export interface FaqItem {
 export const TOOLKIT_GROUPS = [
   {
     label: 'Core Focus Areas',
-    items: ['Business', 'Real Estate', 'Health & Wellness', 'Hospitality', 'One-Page Sites'],
+    items: ['Business', 'Health & Wellness', 'Hospitality', 'One-Page Sites'],
   },
 ];
 
@@ -323,7 +322,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'I already get customers through Instagram, Google Maps, or word of mouth — will a website actually bring more calls and bookings?',
     answer:
-      "Social media and directories help people discover you, but a dedicated website converts that attention into action. When someone searches for a local business, real estate advisor, clinic, or hospitality venue, a fast site proves credibility in seconds, answers key questions clearly, and gives visitors direct quote and booking buttons without getting distracted by competitors' feeds.",
+      "Social media and directories help people discover you, but a dedicated website converts that attention into action. When someone searches for a local business, clinic, or hospitality venue, a fast site proves credibility in seconds, answers key questions clearly, and gives visitors direct quote and booking buttons without getting distracted by competitors' feeds.",
   },
   {
     id: 'faq-2',

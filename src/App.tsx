@@ -44,7 +44,6 @@ const ContactForm = lazy(() =>
 const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
   'Business',
-  'Real Estate',
   'Hospitality',
   'Health & Wellness',
   'One-Page Sites',
@@ -421,8 +420,6 @@ export default function App() {
                       <div key={loopIdx} className="flex items-center gap-8 pr-8 whitespace-nowrap">
                         <span>Business Websites</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>Real Estate Websites</span>
-                        <span className="text-[#3F3F46]">·</span>
                         <span>Health &amp; Wellness Studios</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Boutique Hotels &amp; Dining</span>
@@ -709,6 +706,30 @@ export default function App() {
                     <p className="mt-6 text-xs sm:text-sm text-[#A1A1AA] lg:pl-[calc(33.333333%+1rem)]">
                       Every build includes mobile optimization and one-tap call, WhatsApp and email setup.
                     </p>
+
+                    <div className="mt-12 pt-8 border-t border-[#18181B] flex items-center justify-end">
+                      <motion.button
+                        type="button"
+                        aria-label="Next page: About"
+                        onClick={() => navigateToPage('about', 'about')}
+                        whileHover={{ y: -2, scale: 1.02 }}
+                        whileTap={{ scale: 0.95 }}
+                        transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+                        className="cta-glow-ring cta-shimmer group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        <span>Next</span>
+                        <motion.span
+                          animate={{ x: [0, 4, 0] }}
+                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2, ease: EDITORIAL_EASE }}
+                          className="inline-flex"
+                        >
+                          <ArrowRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
+                      </motion.button>
+                    </div>
                   </div>
                 </section>
               </motion.div>
@@ -766,14 +787,14 @@ export default function App() {
                         </RevealBlock>
                         <MaskedLineReveal immediate delay={0.08}>
                           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                            Helping business, real estate, hospitality, health &amp; wellness brands turn visitors into clients.
+                            Helping business, hospitality, health &amp; wellness brands turn visitors into clients.
                           </h1>
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
                             Led by {DESIGNER_PROFILE.founderName}, Founder of {DESIGNER_PROFILE.agencyName},
                             we have spent the past two years crafting fast, mobile-first websites for
-                            business brands, real estate advisors, health and wellness studios,
+                            business brands, health and wellness studios,
                             single-venue hospitality brands such as boutique hotels, restaurants, and
                             lounges, and professionals who need a sharp one-page site. Every layout we
                             build is engineered to earn immediate trust and guide visitors straight into a
@@ -960,7 +981,7 @@ export default function App() {
                         </MaskedLineReveal>
                         <RevealBlock y={16} delay={0.12}>
                           <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
-                            Whether you run a growing business, real estate advisory, clinic,
+                            Whether you run a growing business, clinic,
                             wellness brand, hospitality venue, or need a focused one-page site,
                             reach out to discuss your website.
                           </p>
