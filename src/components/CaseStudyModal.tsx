@@ -68,8 +68,16 @@ export function CaseStudyModal({
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">{project.year}</span>
                 <span aria-hidden="true">·</span>
-                <span className={`font-medium ${project.isConcept ? 'text-white' : 'text-[#4ADE80]'}`}>
-                  {project.isConcept ? 'Concept' : 'Live Site'}
+                <span
+                  className={`font-medium ${
+                    project.isComingSoon
+                      ? 'text-[#60A5FA]'
+                      : project.isConcept
+                        ? 'text-white'
+                        : 'text-[#4ADE80]'
+                  }`}
+                >
+                  {project.isComingSoon ? 'Coming soon' : project.isConcept ? 'Concept' : 'Live Site'}
                 </span>
               </div>
 
@@ -123,6 +131,10 @@ export function CaseStudyModal({
                     src={project.image}
                     alt={project.imageAlt}
                     title={project.title}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
+                    loading="eager"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>

@@ -9,6 +9,7 @@ const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_FORM_ID}`;
 
 const CONTACT_SERVICE_OPTIONS = [
   'Business Websites',
+  'Real Estate Websites',
   'Health Websites',
   'Wellness Websites',
   'Hospitality Websites',
@@ -138,10 +139,10 @@ export function ContactForm() {
       >
         <div className="space-y-1">
           <h3 className="text-xl font-semibold tracking-tight text-[#F4F4F5]">
-            Request a quote or live preview
+            Request Your Free Preview
           </h3>
           <p className="text-xs sm:text-sm text-[#A1A1AA]">
-            Share a few details below and we will follow up directly.
+            Share a few details below to request your free live preview.
           </p>
         </div>
 
@@ -369,7 +370,7 @@ export function ContactForm() {
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
               </motion.span>
-              <span>Send Message</span>
+              <span>Request My Free Preview</span>
             </>
           )}
         </motion.button>

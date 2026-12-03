@@ -1,3 +1,9 @@
+import darianPoolsideImg from '../assets/images/darian_poolside_real.webp';
+import killingsworthHeroImg from '../assets/images/killingsworth_hero_real.webp';
+import wellnessClinicImg from '../assets/images/work_wellness_clinic.webp';
+import onePageConsultantImg from '../assets/images/work_one_page_consultant.webp';
+import boutiqueHospitalityImg from '../assets/images/work_boutique_hospitality.webp';
+
 export type PageId = 'home' | 'about';
 
 export type SectionId = 'home' | 'works' | 'services' | 'about' | 'guarantees' | 'faq' | 'contact';
@@ -6,6 +12,7 @@ export type ProjectCategory =
   | 'All Work'
   | 'Business'
   | 'Real Estate'
+  | 'Hospitality'
   | 'Health & Wellness'
   | 'One-Page Sites';
 
@@ -17,6 +24,7 @@ export interface PortfolioProject {
   year: string;
   role: string;
   isConcept: boolean;
+  isComingSoon?: boolean;
   liveUrl?: string;
   projectFocus: string;
   summary: string;
@@ -25,6 +33,8 @@ export interface PortfolioProject {
   deliverables: string[];
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   aspectClass: string;
   featured?: boolean;
 }
@@ -61,10 +71,17 @@ export const DESIGNER_PROFILE = {
 };
 
 export const PROOF_METRICS = [
-  { value: '2+', label: 'Years Designing', context: 'Business, One-page, Hospitality, Health & Wellness sites' },
-  { value: '4', label: 'Core Niches', context: 'Business, Hospitality, Health & One-page sites' },
+  {
+    value: '2+',
+    label: 'Years Designing',
+    context: 'Business, Real Estate, Hospitality, Health & Wellness',
+  },
+  {
+    value: '10+',
+    label: 'Sites Launched',
+    context: 'Custom client builds & focused one-page sites',
+  },
   { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
-  { value: '100%', label: 'Mobile-First Builds', context: 'One-Tap Call, WhatsApp, Email & Contact Form' },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -80,7 +97,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     projectFocus:
       'Interactive before-and-after yard slider, CSRA field photo & video gallery, and direct SMS quick-quote builder.',
     summary:
-      "A mobile-first lead-generation site for Darian Brown's CSRA landscaping business, highlighting tree pruning, hedge trimming, planting, and yard cleanups with instant Call, Text, and Messenger inquiries.",
+      "A mobile-first lead-generation site for Darian Brown's CSRA landscaping business, highlighting tree pruning, hedge trimming, planting, and yard cleanups with instant inquiry options.",
     challenge:
       'Local homeowners want clear proof of real yard transformations and a fast way to request an estimate from their phone without digging through cluttered service pages.',
     approach:
@@ -91,9 +108,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Field Photo & Video Gallery',
       'SMS Quick Quote Builder',
     ],
-    image: '/src/assets/images/darian_poolside_real.jpg',
+    image: darianPoolsideImg,
     imageAlt:
       'Real landscaping photo from Darian Home Services showing poolside hedge trimming beside a stone waterfall',
+    imageWidth: 881,
+    imageHeight: 666,
     aspectClass: 'aspect-[16/9]',
     featured: true,
   },
@@ -120,9 +139,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Principal-Led Advisory Flow',
       'Direct Tour & Call Booking',
     ],
-    image: '/src/assets/images/killingsworth_hero_real.jpg',
+    image: killingsworthHeroImg,
     imageAlt:
       'Real architectural Florida coastal residence photo from Killingsworth Homes showing board-formed concrete, travertine terrace, and infinity pool',
+    imageWidth: 1100,
+    imageHeight: 614,
     aspectClass: 'aspect-[4/3]',
   },
   {
@@ -147,9 +168,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Consultation Booking Flow',
       'Accessible Typography System',
     ],
-    image: '/src/assets/images/work_wellness_clinic_1795574872364.jpg',
+    image: wellnessClinicImg,
     imageAlt:
       'Concept website for Lumina Wellness Clinic presented on an aluminum laptop with calm treatment room visuals and consultation booking',
+    imageWidth: 800,
+    imageHeight: 597,
     aspectClass: 'aspect-[4/3]',
   },
   {
@@ -167,16 +190,48 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Solo professionals and specialists frequently overcomplicate their online presence with half-empty subpages that dilute their core message.',
     approach:
-      'Distilled the entire client pitch into one sharp scroll: strong above-the-fold positioning, a 3-step process breakdown, and a direct one-tap contact button.',
+      'Distilled the entire client pitch into one sharp scroll: strong above-the-fold positioning, a 3-step process breakdown, and a direct inquiry button.',
     deliverables: [
       'Single-Page Architecture',
       'Conversion-Focused Copy Layout',
       '3-Step Service Summary',
-      'One-Tap Inquiry Setup',
+      'Direct Inquiry Setup',
     ],
-    image: '/src/assets/images/work_one_page_consultant_1795574873668.jpg',
+    image: onePageConsultantImg,
     imageAlt:
       'Concept one-page website for Eliza Reed Consultancy shown on an angled studio display with structured process and contact CTA',
+    imageWidth: 800,
+    imageHeight: 597,
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'hospitality-showcase-placeholder',
+    title: 'Hospitality Website Showcase',
+    client: 'Boutique Hospitality',
+    category: 'Hospitality',
+    year: '2026',
+    role: 'Hospitality Web Design',
+    isConcept: false,
+    isComingSoon: true,
+    projectFocus:
+      'Upcoming hospitality showcase highlighting atmosphere, menus or rooms, and direct table or stay reservations.',
+    summary:
+      'A dedicated hospitality showcase is currently in preparation. This slot is reserved for an upcoming hotel, dining, or lounge project.',
+    challenge:
+      'Hospitality venues need mobile-ready menus, room highlights, and effortless reservation access without slow third-party clutter.',
+    approach:
+      'Placeholder showcase slot reserved for an upcoming hospitality build—crafted around fast mobile browsing and direct reservation pathways.',
+    deliverables: [
+      'Hospitality UI Showcase',
+      'Rooms & Menu Overview',
+      'Direct Reservation Flow',
+      'Mobile-First Performance',
+    ],
+    image: boutiqueHospitalityImg,
+    imageAlt:
+      'Preview layout placeholder for an upcoming hospitality website featuring warm dining room atmosphere and reservation flow',
+    imageWidth: 800,
+    imageHeight: 597,
     aspectClass: 'aspect-[4/3]',
   },
 ];
@@ -184,27 +239,21 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const SERVICES: ServiceOffering[] = [
   {
     index: '01.',
-    title: 'Business Lead Websites',
+    title: 'Business & Real Estate Websites',
     description:
-      'Mobile-first sites for growing businesses, contractors, home remodelers, and local service providers built to generate calls, quote requests, and WhatsApp leads.',
+      'Mobile-first sites for growing businesses, real estate advisors, contractors, and local service providers built to generate direct quote requests and client inquiries.',
   },
   {
     index: '02.',
     title: 'Health, Wellness & Hospitality Sites',
     description:
-      'Calm, high-trust websites for clinics, wellness studios, hotels, and dining/hospitality venues designed to drive bookings and reservations.',
+      'Calm, high-trust websites for clinics, wellness studios, boutique hotels, and hospitality venues designed around clear bookings and reservations.',
   },
   {
     index: '03.',
     title: 'High-Converting One-Page Sites',
     description:
       'Focused one-page websites for professionals, consultants, and service providers who want a clean, fast online presence.',
-  },
-  {
-    index: '04.',
-    title: 'Mobile Optimization & Direct Lead Setup',
-    description:
-      'Fast mobile performance and direct one-tap WhatsApp, Call, and Email actions.',
   },
 ];
 
@@ -220,7 +269,7 @@ export const SERVICE_GUARANTEES: GuaranteeCard[] = [
     step: '02',
     title: 'Mobile-First Design',
     detail:
-      'Most local service, wellness, and dining searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
+      'Most local service, real estate, wellness, and dining searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
     highlight: 'Built for phone screens first',
   },
   {
@@ -237,7 +286,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Scope & Structure',
     detail:
-      'Map your core services, booking flow, and direct contact goals for business, wellness clinics, single-venue hospitality, or one-page sites.',
+      'Map your core services, booking flow, and direct contact goals for business, real estate, wellness clinics, hospitality, or one-page sites.',
   },
   {
     step: '02',
@@ -249,7 +298,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '03',
     title: 'Launch & Lead Setup',
     detail:
-      'Ship a fast, responsive website wired with clean one-tap WhatsApp, Call, and Email actions ready for everyday client inquiries.',
+      'Ship a fast, responsive website wired with direct contact options ready for everyday client inquiries.',
   },
 ];
 
@@ -263,11 +312,7 @@ export interface FaqItem {
 export const TOOLKIT_GROUPS = [
   {
     label: 'Core Focus Areas',
-    items: ['Business', 'Health & Wellness', 'Boutique Hotels & Dining', 'One-Page Sites'],
-  },
-  {
-    label: 'Design & Build Stack',
-    items: ['Figma', 'React & TypeScript', 'Tailwind CSS', 'Mobile UX', 'Direct Lead Setup'],
+    items: ['Business', 'Real Estate', 'Health & Wellness', 'Hospitality', 'One-Page Sites'],
   },
 ];
 
@@ -276,57 +321,42 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-1',
     number: '01',
     question:
-      'I already get customers through Instagram, Google Maps, or word of mouth. Why do I need a website?',
+      'I already get customers through Instagram, Google Maps, or word of mouth — will a website actually bring more calls and bookings?',
     answer:
-      "Social media and directories help people discover you, but a dedicated website closes the deal. When someone searches for a local business, contractor, clinic, spa, or boutique hotel, a clean, fast website proves you are established, answers their key questions in seconds, and gives them one-tap WhatsApp, Call, or Booking buttons without getting distracted by competitors' feeds.",
+      "Social media and directories help people discover you, but a dedicated website converts that attention into action. When someone searches for a local business, real estate advisor, clinic, or hospitality venue, a fast site proves credibility in seconds, answers key questions clearly, and gives visitors direct quote and booking buttons without getting distracted by competitors' feeds.",
   },
   {
     id: 'faq-2',
     number: '02',
     question:
-      'Will my website actually bring in more calls, quotes, or bookings or just sit there looking pretty?',
+      'Is a one-page website enough for my business, or do I need a multi-page site?',
     answer:
-      'Every site we build is structured around action, not decoration. From clear service breakdowns and trust signals to prominent Request a Quote, Book an Appointment, or Reserve Now buttons on mobile, your visitors always have a direct, effortless way to reach you.',
+      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for projects, listings, treatments, or rooms, we can build a clean multi-page layout instead.',
   },
   {
     id: 'faq-3',
     number: '03',
-    question:
-      'Is a one-page website enough for my business, or do I need a multi-page site?',
+    question: 'Most of my clients browse on their phones. How will my site look on mobile?',
     answer:
-      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for projects, treatments, menus, rooms, or service areas, we can build a clean multi-page layout instead.',
+      'Every website is designed mobile-first. Pages load quickly, text is easy to read without zooming, and your direct contact and booking buttons stay within easy thumb reach.',
   },
   {
     id: 'faq-4',
     number: '04',
-    question: 'Most of my clients browse on their phones. How will my site look on mobile?',
+    question: 'Can you connect my existing booking system, WhatsApp, or contact forms?',
     answer:
-      'Every website is designed mobile-first. Pages load quickly, text is easy to read without zooming, and your phone number, WhatsApp chat, and booking links stay within easy thumb reach.',
+      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, reservation links, or direct inquiry channels, we integrate your preferred contact path cleanly into the site.',
   },
   {
     id: 'faq-5',
     number: '05',
-    question: 'Can you connect my existing booking system, WhatsApp, or contact forms?',
-    answer:
-      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, OpenTable/reservation links, or prefer direct WhatsApp and phone inquiries, we integrate your preferred contact path cleanly into the site.',
-  },
-  {
-    id: 'faq-6',
-    number: '06',
-    question: "What if I don't have professional photos or written copy ready yet?",
-    answer:
-      "You don't need to have everything figured out before we start. We help structure and refine your messaging so it speaks clearly to your ideal clients, and we can build out a clean layout using your existing photos (or curated placeholders while you gather new ones).",
-  },
-  {
-    id: 'faq-7',
-    number: '07',
     question: 'How long does it take to launch, and will I have to pay a monthly agency retainer?',
     answer:
       "Most one-page and small business sites go from initial concept to launch in 3 to 7 days. You pay a clear one-time project fee with no mandatory monthly agency retainers and once it's live, you own your website and domain outright.",
   },
   {
-    id: 'faq-8',
-    number: '08',
+    id: 'faq-6',
+    number: '06',
     question: 'How do we get started without risking money upfront?',
     answer:
       'Send over your business name, what you offer, and any links or photos you already have. We can put together a live preview so you can test the look, speed, and mobile experience on your own phone before committing to launch.',

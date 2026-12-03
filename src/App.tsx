@@ -1,9 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import {
   ArrowUpRight,
   ArrowRight,
-  ArrowLeft,
 } from 'lucide-react';
 import {
   DESIGNER_PROFILE,
@@ -21,10 +20,8 @@ import {
 } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { ResilientImage } from './components/ResilientImage';
-import { CaseStudyModal } from './components/CaseStudyModal';
 import { HeroAmbientBackdrop } from './components/HeroAmbientBackdrop';
-import { FaqAccordion } from './components/FaqAccordion';
-import { ContactForm } from './components/ContactForm';
+import heroOfficeLaptopImg from './assets/images/hero_office_laptop_html.webp';
 import {
   EDITORIAL_EASE,
   RevealBlock,
@@ -34,10 +31,21 @@ import {
   TiltMediaFrame,
 } from './components/MotionPrimitives';
 
+const CaseStudyModal = lazy(() =>
+  import('./components/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal })),
+);
+const FaqAccordion = lazy(() =>
+  import('./components/FaqAccordion').then((m) => ({ default: m.FaqAccordion })),
+);
+const ContactForm = lazy(() =>
+  import('./components/ContactForm').then((m) => ({ default: m.ContactForm })),
+);
+
 const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
   'Business',
   'Real Estate',
+  'Hospitality',
   'Health & Wellness',
   'One-Page Sites',
 ];
@@ -277,62 +285,9 @@ export default function App() {
                           <RevealBlock immediate y={16} delay={0.16}>
                             <p className="text-base sm:text-lg leading-relaxed text-[#E2E8F0] max-w-xl">
                               We build fast, mobile-first websites and focused one-page sites that
-                              build instant trust and turn visitors into direct calls, bookings,
-                              emails and WhatsApp inquiries for your business.
+                              build instant trust and turn visitors into direct inquiries and
+                              bookings for your business.
                             </p>
-                          </RevealBlock>
-
-                          {/* Core Client Outcomes Focus */}
-                          <RevealBlock immediate y={16} delay={0.2}>
-                            <div className="pt-4 border-t border-[#1E2E4E]/90 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
-                              <motion.div
-                                whileHover={{ y: -2 }}
-                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                                className="space-y-1"
-                              >
-                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
-                                  01. Outcome
-                                </div>
-                                <div className="text-sm font-semibold text-[#F4F4F5]">
-                                  More Calls &amp; Quotes
-                                </div>
-                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                  Built around direct inquiry forms and tap-to-call actions.
-                                </p>
-                              </motion.div>
-
-                              <motion.div
-                                whileHover={{ y: -2 }}
-                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                                className="space-y-1"
-                              >
-                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
-                                  02. Outcome
-                                </div>
-                                <div className="text-sm font-semibold text-[#F4F4F5]">
-                                  Instant Bookings
-                                </div>
-                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                  Seamless WhatsApp, email, and booking forms on phones.
-                                </p>
-                              </motion.div>
-
-                              <motion.div
-                                whileHover={{ y: -2 }}
-                                transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                                className="space-y-1"
-                              >
-                                <div className="text-xs font-mono tabular-nums text-[#60A5FA]">
-                                  03. Outcome
-                                </div>
-                                <div className="text-sm font-semibold text-[#F4F4F5]">
-                                  Fast 3–7 Day Launch
-                                </div>
-                                <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                  Clean, responsive HTML &amp; modern code ready to convert.
-                                </p>
-                              </motion.div>
-                            </div>
                           </RevealBlock>
                         </div>
 
@@ -394,9 +349,14 @@ export default function App() {
                               className="w-full h-full will-change-transform"
                             >
                               <ResilientImage
-                                src="/src/assets/images/hero_office_laptop_html_1796236063249.jpg"
+                                src={heroOfficeLaptopImg}
                                 alt="Modern agency office desk with a laptop open displaying HTML code alongside a live website layout preview"
                                 title="Building Websites with Clean HTML Code"
+                                width={960}
+                                height={717}
+                                loading="eager"
+                                fetchPriority="high"
+                                decoding="sync"
                                 ambientMotion={false}
                                 className="w-full h-full object-cover brightness-[1.1] contrast-[1.04] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:brightness-[1.16] will-change-transform"
                               />
@@ -420,8 +380,8 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Full-Width 4-Column Proof Strip */}
-                    <div className="mt-14 pt-8 border-t border-[#27272A] grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    {/* Full-Width 3-Column Proof Strip */}
+                    <div className="mt-14 pt-8 border-t border-[#27272A] grid grid-cols-1 sm:grid-cols-3 gap-8">
                       {PROOF_METRICS.map((metric, idx) => (
                         <motion.div
                           key={metric.label}
@@ -461,13 +421,15 @@ export default function App() {
                       <div key={loopIdx} className="flex items-center gap-8 pr-8 whitespace-nowrap">
                         <span>Business Websites</span>
                         <span className="text-[#3F3F46]">·</span>
+                        <span>Real Estate Websites</span>
+                        <span className="text-[#3F3F46]">·</span>
                         <span>Health &amp; Wellness Studios</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Boutique Hotels &amp; Dining</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Focused One-Page Sites</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>One-Tap WhatsApp &amp; Call Setup</span>
+                        <span>Direct Inquiry &amp; Booking Setup</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Flameweave Digital</span>
                         <span className="text-[#3F3F46]">·</span>
@@ -569,6 +531,10 @@ export default function App() {
                                     src={project.image}
                                     alt={project.imageAlt}
                                     title={project.title}
+                                    width={project.imageWidth}
+                                    height={project.imageHeight}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-full h-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] group-hover:brightness-105 will-change-transform"
                                   />
                                   <div
@@ -588,10 +554,14 @@ export default function App() {
                                       <span aria-hidden="true">·</span>
                                       <span
                                         className={`inline-flex items-center gap-1.5 font-medium ${
-                                          project.isConcept ? 'text-white' : 'text-[#4ADE80]'
+                                          project.isComingSoon
+                                            ? 'text-[#60A5FA]'
+                                            : project.isConcept
+                                              ? 'text-white'
+                                              : 'text-[#4ADE80]'
                                         }`}
                                       >
-                                        {!project.isConcept && (
+                                        {!project.isConcept && !project.isComingSoon && (
                                           <motion.span
                                             aria-hidden="true"
                                             animate={{ scale: [1, 1.45, 1], opacity: [0.65, 1, 0.65] }}
@@ -603,7 +573,13 @@ export default function App() {
                                             className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"
                                           />
                                         )}
-                                        <span>{project.isConcept ? 'Concept' : 'Live Site'}</span>
+                                        <span>
+                                          {project.isComingSoon
+                                            ? 'Coming soon'
+                                            : project.isConcept
+                                              ? 'Concept'
+                                              : 'Live Site'}
+                                        </span>
                                       </span>
                                     </div>
 
@@ -730,28 +706,9 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="mt-16 pt-8 border-t border-[#18181B] flex items-center justify-end">
-                      <motion.button
-                        type="button"
-                        onClick={() => navigateToPage('about', 'about')}
-                        whileHover={{ x: 4 }}
-                        whileTap={{ scale: 0.94 }}
-                        transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors cursor-pointer"
-                      >
-                        <span>Next: About</span>
-                        <motion.span
-                          animate={{ x: [0, 4, 0] }}
-                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2, ease: EDITORIAL_EASE }}
-                          className="inline-flex"
-                        >
-                          <ArrowRight
-                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </motion.span>
-                      </motion.button>
-                    </div>
+                    <p className="mt-6 text-xs sm:text-sm text-[#A1A1AA] lg:pl-[calc(33.333333%+1rem)]">
+                      Every build includes mobile optimization and one-tap call, WhatsApp and email setup.
+                    </p>
                   </div>
                 </section>
               </motion.div>
@@ -783,9 +740,13 @@ export default function App() {
                     <div className="lg:col-span-5">
                       <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                         <ResilientImage
-                          src="/assets/aistudio/668901_f28459b2.png"
+                          src="/assets/aistudio/founder_portrait.webp"
                           alt="Portrait of Fortune Allwell, Founder of Flameweave Digital"
                           title="Fortune Allwell — Founder, Flameweave Digital"
+                          width={720}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-top transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.05] group-hover:brightness-105 will-change-transform"
                         />
                         <div
@@ -795,7 +756,7 @@ export default function App() {
                       </TiltMediaFrame>
                     </div>
 
-                    {/* Bio, Process & Toolkit */}
+                    {/* Bio, Process & Focus Areas */}
                     <div className="lg:col-span-7 flex flex-col justify-between space-y-10">
                       <div className="space-y-5">
                         <RevealBlock immediate y={12} delay={0.02}>
@@ -805,18 +766,18 @@ export default function App() {
                         </RevealBlock>
                         <MaskedLineReveal immediate delay={0.08}>
                           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                            Helping business, hospitality, health &amp; wellness brands turn visitors into clients.
+                            Helping business, real estate, hospitality, health &amp; wellness brands turn visitors into clients.
                           </h1>
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
                             Led by {DESIGNER_PROFILE.founderName}, Founder of {DESIGNER_PROFILE.agencyName},
                             we have spent the past two years crafting fast, mobile-first websites for
-                            business brands, health and wellness studios, single-venue hospitality
-                            brands such as boutique hotels, restaurants, and lounges, and
-                            professionals who need a sharp one-page site. Every layout we build is
-                            engineered to earn immediate trust and guide visitors straight into a
-                            call, booking, or WhatsApp message.
+                            business brands, real estate advisors, health and wellness studios,
+                            single-venue hospitality brands such as boutique hotels, restaurants, and
+                            lounges, and professionals who need a sharp one-page site. Every layout we
+                            build is engineered to earn immediate trust and guide visitors straight into a
+                            direct inquiry or booking.
                           </p>
                         </RevealBlock>
                       </div>
@@ -855,8 +816,8 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Core Toolkit */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#27272A]">
+                      {/* Core Focus Areas */}
+                      <div className="grid grid-cols-1 gap-6 pt-6 border-t border-[#27272A]">
                         {TOOLKIT_GROUPS.map((group, groupIdx) => (
                           <motion.div
                             key={group.label}
@@ -973,7 +934,9 @@ export default function App() {
                       </div>
 
                       <div className="lg:col-span-8">
-                        <FaqAccordion items={FAQ_ITEMS} />
+                        <Suspense fallback={null}>
+                          <FaqAccordion items={FAQ_ITEMS} />
+                        </Suspense>
                       </div>
                     </div>
                   </div>
@@ -997,15 +960,17 @@ export default function App() {
                         </MaskedLineReveal>
                         <RevealBlock y={16} delay={0.12}>
                           <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
-                            Whether you run a growing business, clinic, wellness brand, hospitality
-                            venue, or need a focused one-page site, reach out to discuss your
-                            website.
+                            Whether you run a growing business, real estate advisory, clinic,
+                            wellness brand, hospitality venue, or need a focused one-page site,
+                            reach out to discuss your website.
                           </p>
                         </RevealBlock>
                       </div>
 
                       <RevealBlock y={20} delay={0.16}>
-                        <ContactForm />
+                        <Suspense fallback={null}>
+                          <ContactForm />
+                        </Suspense>
                       </RevealBlock>
 
                       <RevealBlock y={10} delay={0.2}>
@@ -1013,49 +978,6 @@ export default function App() {
                           We respond within 4 hours.
                         </p>
                       </RevealBlock>
-                    </div>
-
-                    <div className="mt-16 pt-8 border-t border-[#18181B] flex items-center justify-between gap-4">
-                      <motion.button
-                        type="button"
-                        onClick={() => navigateToPage('home', 'services')}
-                        whileHover={{ x: -4 }}
-                        whileTap={{ scale: 0.94 }}
-                        transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                        className="group inline-flex items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors cursor-pointer"
-                      >
-                        <motion.span
-                          animate={{ x: [0, -3, 0] }}
-                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
-                          className="inline-flex"
-                        >
-                          <ArrowLeft
-                            className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </motion.span>
-                        <span>Previous: Services</span>
-                      </motion.button>
-                      <motion.button
-                        type="button"
-                        onClick={() => navigateToPage('home', 'home')}
-                        whileHover={{ x: 4 }}
-                        whileTap={{ scale: 0.94 }}
-                        transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors cursor-pointer"
-                      >
-                        <span>Return Home</span>
-                        <motion.span
-                          animate={{ x: [0, 3, 0] }}
-                          transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 2.2, ease: EDITORIAL_EASE }}
-                          className="inline-flex"
-                        >
-                          <ArrowRight
-                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </motion.span>
-                      </motion.button>
                     </div>
                   </div>
                 </section>
@@ -1095,12 +1017,14 @@ export default function App() {
         </footer>
 
         {/* CASE STUDY MODAL */}
-        <CaseStudyModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onNavigate={handleModalNavigate}
-          onInquireSimilar={handleInquireSimilar}
-        />
+        <Suspense fallback={null}>
+          <CaseStudyModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onNavigate={handleModalNavigate}
+            onInquireSimilar={handleInquireSimilar}
+          />
+        </Suspense>
       </div>
     </MotionConfig>
   );

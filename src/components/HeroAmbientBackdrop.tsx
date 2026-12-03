@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import heroOfficeBackdropImg from '../assets/images/hero_office_backdrop.webp';
 
 const FLOATING_MOTES = [
   { id: 1, left: '14%', top: '76%', size: 4, duration: 13, delay: 0, driftX: 24, tint: 'warm' },
@@ -49,8 +50,13 @@ export function HeroAmbientBackdrop() {
         className="absolute -inset-8 will-change-transform"
       >
         <motion.img
-          src="/src/assets/images/hero_office_backdrop_1796236063146.jpg"
+          src={heroOfficeBackdropImg}
           alt=""
+          width={1200}
+          height={670}
+          loading="eager"
+          fetchPriority="low"
+          decoding="async"
           referrerPolicy="no-referrer"
           initial={{ scale: 1.08, opacity: 0.78 }}
           animate={{
