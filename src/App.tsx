@@ -784,8 +784,8 @@ export default function App() {
                       <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                         <ResilientImage
                           src="/assets/aistudio/668901_f28459b2.png"
-                          alt="Portrait of Fortune Allwell, CEO of Flameweave Digital"
-                          title="Fortune Allwell — CEO, Flameweave Digital"
+                          alt="Portrait of Fortune Allwell, Founder of Flameweave Digital"
+                          title="Fortune Allwell — Founder, Flameweave Digital"
                           className="w-full h-full object-cover object-top transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.05] group-hover:brightness-105 will-change-transform"
                         />
                         <div
@@ -810,7 +810,7 @@ export default function App() {
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
-                            Led by {DESIGNER_PROFILE.founderName}, CEO of {DESIGNER_PROFILE.agencyName},
+                            Led by {DESIGNER_PROFILE.founderName}, Founder of {DESIGNER_PROFILE.agencyName},
                             we have spent the past two years crafting fast, mobile-first websites for
                             business brands, health and wellness studios, single-venue hospitality
                             brands such as boutique hotels, restaurants, and lounges, and
