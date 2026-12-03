@@ -9,7 +9,6 @@ const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_FORM_ID}`;
 
 const CONTACT_SERVICE_OPTIONS = [
   'Business Websites',
-  'Home Service Lead Websites',
   'Health Websites',
   'Wellness Websites',
   'Hospitality Websites',

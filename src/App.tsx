@@ -36,15 +36,15 @@ import {
 
 const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
-  'Home Services',
+  'Business',
   'Real Estate',
   'Health & Wellness',
   'One-Page Sites',
 ];
 
 const PAGE_TITLES: Record<PageId, string> = {
-  home: 'FlameFix — Web Design for Businesses & Brands',
-  about: 'About — FlameFix',
+  home: 'Flameweave Digital — Web Design for Businesses & Brands',
+  about: 'About — Flameweave Digital',
 };
 
 function parseHashToRoute(hash: string): { page: PageId; section: SectionId } {
@@ -269,8 +269,8 @@ export default function App() {
 
                           <MaskedLineReveal immediate delay={0.08}>
                             <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#F4F4F5] max-w-xl">
-                              High-converting websites for business, home service, health,
-                              wellness and hospitality brands.
+                              High-converting websites for business, health, wellness and
+                              hospitality brands.
                             </h1>
                           </MaskedLineReveal>
 
@@ -313,7 +313,7 @@ export default function App() {
                                   Instant Bookings
                                 </div>
                                 <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                  Seamless WhatsApp, email, and calendar scheduling on phones.
+                                  Seamless WhatsApp, email, and booking forms on phones.
                                 </p>
                               </motion.div>
 
@@ -412,7 +412,7 @@ export default function App() {
                             <div className="absolute z-20 bottom-5 left-5 right-5 flex items-center justify-between gap-4 text-xs text-[#F1F5F9]">
                               <span>{DESIGNER_PROFILE.availability}</span>
                               <span className="font-mono tabular-nums text-[#60A5FA]">
-                                FlameFix Webs
+                                Flameweave Digital
                               </span>
                             </div>
                           </TiltMediaFrame>
@@ -461,8 +461,6 @@ export default function App() {
                       <div key={loopIdx} className="flex items-center gap-8 pr-8 whitespace-nowrap">
                         <span>Business Websites</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>Home Service Websites</span>
-                        <span className="text-[#3F3F46]">·</span>
                         <span>Health &amp; Wellness Studios</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Boutique Hotels &amp; Dining</span>
@@ -471,7 +469,7 @@ export default function App() {
                         <span className="text-[#3F3F46]">·</span>
                         <span>One-Tap WhatsApp &amp; Call Setup</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>FlameFix Web Design</span>
+                        <span>Flameweave Digital</span>
                         <span className="text-[#3F3F46]">·</span>
                       </div>
                     ))}
@@ -786,8 +784,8 @@ export default function App() {
                       <TiltMediaFrame className="group relative h-96 lg:h-full min-h-[420px] overflow-hidden rounded-2xl border border-[#1E2E4E] hover:border-[#3B82F6]/60 bg-[#0B1324] shadow-xl shadow-black/40 transition-colors duration-500">
                         <ResilientImage
                           src="/assets/aistudio/668901_f28459b2.png"
-                          alt="Portrait of Fortune Allwell, CEO of FlameFix Web Design"
-                          title="Fortune Allwell — CEO, FlameFix Web Design"
+                          alt="Portrait of Fortune Allwell, CEO of Flameweave Digital"
+                          title="Fortune Allwell — CEO, Flameweave Digital"
                           className="w-full h-full object-cover object-top transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.05] group-hover:brightness-105 will-change-transform"
                         />
                         <div
@@ -807,18 +805,18 @@ export default function App() {
                         </RevealBlock>
                         <MaskedLineReveal immediate delay={0.08}>
                           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                            Helping business, home service, hospitality, health &amp; wellness brands turn visitors into clients.
+                            Helping business, hospitality, health &amp; wellness brands turn visitors into clients.
                           </h1>
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
                             Led by {DESIGNER_PROFILE.founderName}, CEO of {DESIGNER_PROFILE.agencyName},
                             we have spent the past two years crafting fast, mobile-first websites for
-                            business brands, home service companies, health and wellness
-                            studios, single-venue hospitality brands such as boutique hotels,
-                            restaurants, and lounges, and professionals who need a sharp one-page
-                            site. Every layout we build is engineered to earn immediate trust and
-                            guide visitors straight into a call, booking, or WhatsApp message.
+                            business brands, health and wellness studios, single-venue hospitality
+                            brands such as boutique hotels, restaurants, and lounges, and
+                            professionals who need a sharp one-page site. Every layout we build is
+                            engineered to earn immediate trust and guide visitors straight into a
+                            call, booking, or WhatsApp message.
                           </p>
                         </RevealBlock>
                       </div>
@@ -999,9 +997,9 @@ export default function App() {
                         </MaskedLineReveal>
                         <RevealBlock y={16} delay={0.12}>
                           <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
-                            Whether you run a growing business, home service company, clinic,
-                            wellness brand, hospitality venue, or need a focused one-page site,
-                            reach out to discuss your website.
+                            Whether you run a growing business, clinic, wellness brand, hospitality
+                            venue, or need a focused one-page site, reach out to discuss your
+                            website.
                           </p>
                         </RevealBlock>
                       </div>

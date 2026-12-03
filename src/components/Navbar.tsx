@@ -63,7 +63,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
           className="font-display text-lg font-semibold tracking-tight text-[#F4F4F5] hover:text-[#60A5FA] transition-colors duration-150 whitespace-nowrap shrink-0"
         >
-          FlameFix
+          Flameweave Digital
         </motion.a>
 
         {/* Zone 2: Standalone single-line section links */}

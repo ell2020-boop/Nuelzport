@@ -4,7 +4,7 @@ export type SectionId = 'home' | 'works' | 'services' | 'about' | 'guarantees' |
 
 export type ProjectCategory =
   | 'All Work'
-  | 'Home Services'
+  | 'Business'
   | 'Real Estate'
   | 'Health & Wellness'
   | 'One-Page Sites';
@@ -49,11 +49,11 @@ export interface ProcessStep {
 }
 
 export const DESIGNER_PROFILE = {
-  name: 'FlameFix',
-  agencyName: 'FlameFix Web Design',
+  name: 'Flameweave Digital',
+  agencyName: 'Flameweave Digital',
   founderName: 'Fortune Allwell',
-  founderRole: 'CEO, FlameFix Web Design',
-  title: 'FlameFix Web Design · Fortune Allwell, CEO',
+  founderRole: 'CEO, Flameweave Digital',
+  title: 'Flameweave Digital · Fortune Allwell, CEO',
   whatsappUrl: 'https://wa.me/+2348144771422',
   whatsappDisplay: '+234 814 477 1422',
   location: 'Remote Worldwide',
@@ -61,8 +61,8 @@ export const DESIGNER_PROFILE = {
 };
 
 export const PROOF_METRICS = [
-  { value: '2+', label: 'Years Designing', context: 'Business, Home services, One-page, Hospitality, Health & Wellness sites' },
-  { value: '5', label: 'Core Niches', context: 'Business, Home services, Hospitality, Health & One-page sites' },
+  { value: '2+', label: 'Years Designing', context: 'Business, One-page, Hospitality, Health & Wellness sites' },
+  { value: '4', label: 'Core Niches', context: 'Business, Hospitality, Health & One-page sites' },
   { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
   { value: '100%', label: 'Mobile-First Builds', context: 'One-Tap Call, WhatsApp, Email & Contact Form' },
 ];
@@ -72,7 +72,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'darian-home-services',
     title: 'Darian Home Services — CSRA Landscaping',
     client: 'Darian Home Services',
-    category: 'Home Services',
+    category: 'Business',
     year: '2026',
     role: 'Web Design & Full-Stack Build',
     isConcept: false,
@@ -184,7 +184,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const SERVICES: ServiceOffering[] = [
   {
     index: '01.',
-    title: 'Business & Home Service Websites',
+    title: 'Business Lead Websites',
     description:
       'Mobile-first sites for growing businesses, contractors, home remodelers, and local service providers built to generate calls, quote requests, and WhatsApp leads.',
   },
@@ -237,7 +237,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Scope & Structure',
     detail:
-      'Map your core services, booking flow, and direct contact goals for business, home services, wellness clinics, single-venue hospitality, or one-page sites.',
+      'Map your core services, booking flow, and direct contact goals for business, wellness clinics, single-venue hospitality, or one-page sites.',
   },
   {
     step: '02',
@@ -263,7 +263,7 @@ export interface FaqItem {
 export const TOOLKIT_GROUPS = [
   {
     label: 'Core Focus Areas',
-    items: ['Business', 'Home Services', 'Health & Wellness', 'Boutique Hotels & Dining', 'One-Page Sites'],
+    items: ['Business', 'Health & Wellness', 'Boutique Hotels & Dining', 'One-Page Sites'],
   },
   {
     label: 'Design & Build Stack',
