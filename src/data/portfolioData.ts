@@ -1,6 +1,6 @@
 import darianPoolsideImg from '../assets/images/darian_poolside_real.webp';
 import killingsworthHeroImg from '../assets/images/killingsworth_hero_real.webp';
-import orchidDentalImg from '../assets/images/orchid_dental_hero.webp';
+import drSpaImg from '../assets/images/dr_spa_hero.webp';
 import onePageConsultantImg from '../assets/images/work_one_page_consultant.webp';
 
 export type PageId = 'home' | 'about';
@@ -144,31 +144,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'orchid-dental-care',
-    title: 'Orchid Dental Care — Calm, Transparent Dentistry',
-    client: 'Orchid Dental Care',
+    id: 'dr-spa-wellness',
+    title: 'Dr Spa Beauty and Wellness — Luxury Spa in Abeokuta',
+    client: 'Dr Spa Beauty and Wellness',
     category: 'Health & Wellness',
     year: '2026',
     role: 'Web Design & Frontend Build',
     isConcept: false,
-    liveUrl: 'https://orchid-dental.vercel.app',
+    liveUrl: 'https://drspa.vercel.app',
     projectFocus:
-      'Interactive Smile Quiz, transparent written care plans, and dual-studio booking for Victoria Island & Lekki Phase 1.',
+      'Immersive sanctuary gallery, signature massage & facial ritual booking, and direct WhatsApp & location access in Ibara, Abeokuta.',
     summary:
-      'A gentle, high-trust website for Orchid Dental Care serving patients across Victoria Island and Lekki Phase 1 in Lagos, covering cosmetic, restorative, orthodontic, and family dentistry.',
+      'A serene, luxury wellness website for Dr Spa Beauty and Wellness located at 32 First Avenue, Ibara, Abeokuta, offering therapeutic massages, facials, and relaxation treatments.',
     challenge:
-      'Patients comparing dental clinics want transparent care expectations, calm visual reassurance, and an easy way to book at their preferred branch without rushed clinical clutter.',
+      'Luxury wellness sanctuaries need a calm, unhurried digital atmosphere that communicates peace, hygiene, and ritual quality while making session booking effortless on mobile phones.',
     approach:
-      'Built an unhurried, editorial clinic experience featuring an interactive Smile Quiz, curated Smile Case Gallery, dedicated Victoria Island and Lekki Phase 1 location guides, and direct appointment booking.',
+      'Crafted an editorial sanctuary layout featuring ambient stone and warm daylight photography, structured treatment menus, client testimonials, and a direct appointment booking flow.',
     deliverables: [
-      'Dental & Wellness UI',
-      'Interactive Smile Quiz',
-      'Smile Case Gallery',
-      'Dual-Studio Booking Flow',
+      'Luxury Spa UI Design',
+      'Treatment & Ritual Menu',
+      'Client Review Showcase',
+      'Direct Booking & WhatsApp Flow',
     ],
-    image: orchidDentalImg,
+    image: drSpaImg,
     imageAlt:
-      'Hero photograph from Orchid Dental Care showing calm, patient-centered cosmetic and restorative dentistry in Lagos, Nigeria',
+      'Hero photograph from Dr Spa Beauty and Wellness showing serene luxury spa interior and relaxation treatments in Ibara, Abeokuta',
     imageWidth: 800,
     imageHeight: 600,
     aspectClass: 'aspect-[4/3]',
