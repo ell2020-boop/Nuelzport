@@ -44,7 +44,6 @@ const ContactForm = lazy(() =>
 const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
   'Business',
-  'Hospitality',
   'Health & Wellness',
   'One-Page Sites',
 ];
@@ -276,8 +275,7 @@ export default function App() {
 
                           <MaskedLineReveal immediate delay={0.08}>
                             <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] font-semibold leading-[1.08] tracking-tight text-[#F4F4F5] max-w-xl">
-                              High-converting websites for business, health, wellness and
-                              hospitality brands.
+                              High-converting business, health and wellness websites.
                             </h1>
                           </MaskedLineReveal>
 
@@ -420,9 +418,7 @@ export default function App() {
                       <div key={loopIdx} className="flex items-center gap-8 pr-8 whitespace-nowrap">
                         <span>Business Websites</span>
                         <span className="text-[#3F3F46]">·</span>
-                        <span>Health &amp; Wellness Studios</span>
-                        <span className="text-[#3F3F46]">·</span>
-                        <span>Boutique Hotels &amp; Dining</span>
+                        <span>Health &amp; Wellness Clinics</span>
                         <span className="text-[#3F3F46]">·</span>
                         <span>Focused One-Page Sites</span>
                         <span className="text-[#3F3F46]">·</span>
@@ -787,17 +783,16 @@ export default function App() {
                         </RevealBlock>
                         <MaskedLineReveal immediate delay={0.08}>
                           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                            Helping business, hospitality, health &amp; wellness brands turn visitors into clients.
+                            Building business, health and wellness websites that turn visitors into clients.
                           </h1>
                         </MaskedLineReveal>
                         <RevealBlock immediate y={16} delay={0.16}>
                           <p className="text-base leading-relaxed text-[#D4D4D8]">
                             Led by {DESIGNER_PROFILE.founderName}, Founder of {DESIGNER_PROFILE.agencyName},
                             we have spent the past two years crafting fast, mobile-first websites for
-                            business brands, health and wellness studios,
-                            single-venue hospitality brands such as boutique hotels, restaurants, and
-                            lounges, and professionals who need a sharp one-page site. Every layout we
-                            build is engineered to earn immediate trust and guide visitors straight into a
+                            business brands, health and wellness clinics and studios, and
+                            professionals who need a sharp one-page site. Every layout we build is
+                            engineered to earn immediate trust and guide visitors straight into a
                             direct inquiry or booking.
                           </p>
                         </RevealBlock>
@@ -982,7 +977,7 @@ export default function App() {
                         <RevealBlock y={16} delay={0.12}>
                           <p className="text-base leading-relaxed text-[#D4D4D8] max-w-2xl">
                             Whether you run a growing business, clinic,
-                            wellness brand, hospitality venue, or need a focused one-page site,
+                            wellness brand, or need a focused one-page site,
                             reach out to discuss your website.
                           </p>
                         </RevealBlock>

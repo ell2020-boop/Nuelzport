@@ -1,8 +1,7 @@
 import darianPoolsideImg from '../assets/images/darian_poolside_real.webp';
 import killingsworthHeroImg from '../assets/images/killingsworth_hero_real.webp';
-import wellnessClinicImg from '../assets/images/work_wellness_clinic.webp';
+import orchidDentalImg from '../assets/images/orchid_dental_hero.webp';
 import onePageConsultantImg from '../assets/images/work_one_page_consultant.webp';
-import boutiqueHospitalityImg from '../assets/images/work_boutique_hospitality.webp';
 
 export type PageId = 'home' | 'about';
 
@@ -11,7 +10,6 @@ export type SectionId = 'home' | 'works' | 'services' | 'about' | 'guarantees' |
 export type ProjectCategory =
   | 'All Work'
   | 'Business'
-  | 'Hospitality'
   | 'Health & Wellness'
   | 'One-Page Sites';
 
@@ -73,11 +71,11 @@ export const PROOF_METRICS = [
   {
     value: '2+',
     label: 'Years Designing',
-    context: 'Business, Hospitality, Health & Wellness websites',
+    context: 'Business, Health & Wellness & One-Page websites',
   },
   {
     value: '10+',
-    label: 'Sites Launched',
+    label: 'Sites Built',
     context: 'Custom client builds & focused one-page sites',
   },
   { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
@@ -146,32 +144,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'lumina-wellness-clinic',
-    title: 'Lumina Wellness & Holistic Care Studio',
-    client: 'Lumina Wellness Clinic',
+    id: 'orchid-dental-care',
+    title: 'Orchid Dental Care — Calm, Transparent Dentistry',
+    client: 'Orchid Dental Care',
     category: 'Health & Wellness',
     year: '2026',
-    role: 'Brand & Booking UX Concept',
-    isConcept: true,
+    role: 'Web Design & Frontend Build',
+    isConcept: false,
+    liveUrl: 'https://orchid-dental.vercel.app',
     projectFocus:
-      'Structured for calm patient confidence, clear treatment offerings, and frictionless consultation scheduling.',
+      'Interactive Smile Quiz, transparent written care plans, and dual-studio booking for Victoria Island & Lekki Phase 1.',
     summary:
-      'A calm, high-trust website concept for a health and wellness clinic built to make prospective clients comfortable booking their first session from mobile or desktop.',
+      'A gentle, high-trust website for Orchid Dental Care serving patients across Victoria Island and Lekki Phase 1 in Lagos, covering cosmetic, restorative, orthodontic, and family dentistry.',
     challenge:
-      'Many clinic and therapy websites feel clinical or confusing, causing prospective patients to leave before selecting a practitioner or booking time.',
+      'Patients comparing dental clinics want transparent care expectations, calm visual reassurance, and an easy way to book at their preferred branch without rushed clinical clutter.',
     approach:
-      'Paired serene treatment-room imagery with clean service selection, readable practitioner details, and an immediately accessible booking panel.',
+      'Built an unhurried, editorial clinic experience featuring an interactive Smile Quiz, curated Smile Case Gallery, dedicated Victoria Island and Lekki Phase 1 location guides, and direct appointment booking.',
     deliverables: [
-      'Clinic & Studio Web Design',
-      'Treatment Overview Structure',
-      'Consultation Booking Flow',
-      'Accessible Typography System',
+      'Dental & Wellness UI',
+      'Interactive Smile Quiz',
+      'Smile Case Gallery',
+      'Dual-Studio Booking Flow',
     ],
-    image: wellnessClinicImg,
+    image: orchidDentalImg,
     imageAlt:
-      'Concept website for Lumina Wellness Clinic presented on an aluminum laptop with calm treatment room visuals and consultation booking',
+      'Hero photograph from Orchid Dental Care showing calm, patient-centered cosmetic and restorative dentistry in Lagos, Nigeria',
     imageWidth: 800,
-    imageHeight: 597,
+    imageHeight: 600,
     aspectClass: 'aspect-[4/3]',
   },
   {
@@ -203,36 +202,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     imageHeight: 597,
     aspectClass: 'aspect-[4/3]',
   },
-  {
-    id: 'hospitality-showcase-placeholder',
-    title: 'Hospitality Website Showcase',
-    client: 'Boutique Hospitality',
-    category: 'Hospitality',
-    year: '2026',
-    role: 'Hospitality Web Design',
-    isConcept: false,
-    isComingSoon: true,
-    projectFocus:
-      'Upcoming hospitality showcase highlighting atmosphere, menus or rooms, and direct table or stay reservations.',
-    summary:
-      'A dedicated hospitality showcase is currently in preparation. This slot is reserved for an upcoming hotel, dining, or lounge project.',
-    challenge:
-      'Hospitality venues need mobile-ready menus, room highlights, and effortless reservation access without slow third-party clutter.',
-    approach:
-      'Placeholder showcase slot reserved for an upcoming hospitality build—crafted around fast mobile browsing and direct reservation pathways.',
-    deliverables: [
-      'Hospitality UI Showcase',
-      'Rooms & Menu Overview',
-      'Direct Reservation Flow',
-      'Mobile-First Performance',
-    ],
-    image: boutiqueHospitalityImg,
-    imageAlt:
-      'Preview layout placeholder for an upcoming hospitality website featuring warm dining room atmosphere and reservation flow',
-    imageWidth: 800,
-    imageHeight: 597,
-    aspectClass: 'aspect-[4/3]',
-  },
 ];
 
 export const SERVICES: ServiceOffering[] = [
@@ -244,9 +213,9 @@ export const SERVICES: ServiceOffering[] = [
   },
   {
     index: '02.',
-    title: 'Health, Wellness & Hospitality Sites',
+    title: 'Health & Wellness Websites',
     description:
-      'Calm, high-trust websites for clinics, wellness studios, boutique hotels, and hospitality venues designed around clear bookings and reservations.',
+      'Calm, high-trust websites for clinics, dental practices, and wellness studios designed around clear consultation bookings and patient inquiries.',
   },
   {
     index: '03.',
@@ -268,7 +237,7 @@ export const SERVICE_GUARANTEES: GuaranteeCard[] = [
     step: '02',
     title: 'Mobile-First Design',
     detail:
-      'Most local service, wellness, and dining searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
+      'Most local business, clinic, and wellness searches happen on a phone. Every page is engineered for fast loading, clean readability, and effortless thumb navigation.',
     highlight: 'Built for phone screens first',
   },
   {
@@ -285,7 +254,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Scope & Structure',
     detail:
-      'Map your core services, booking flow, and direct contact goals for business, wellness clinics, hospitality, or one-page sites.',
+      'Map your core services, booking flow, and direct contact goals for business, health and wellness clinics, or one-page sites.',
   },
   {
     step: '02',
@@ -311,7 +280,7 @@ export interface FaqItem {
 export const TOOLKIT_GROUPS = [
   {
     label: 'Core Focus Areas',
-    items: ['Business', 'Health & Wellness', 'Hospitality', 'One-Page Sites'],
+    items: ['Business', 'Health & Wellness', 'One-Page Sites'],
   },
 ];
 
@@ -322,7 +291,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'I already get customers through Instagram, Google Maps, or word of mouth — will a website actually bring more calls and bookings?',
     answer:
-      "Social media and directories help people discover you, but a dedicated website converts that attention into action. When someone searches for a local business, clinic, or hospitality venue, a fast site proves credibility in seconds, answers key questions clearly, and gives visitors direct quote and booking buttons without getting distracted by competitors' feeds.",
+      "Social media and directories help people discover you, but a dedicated website converts that attention into action. When someone searches for a local business, clinic, or wellness studio, a fast site proves credibility in seconds, answers key questions clearly, and gives visitors direct quote and booking buttons without getting distracted by competitors' feeds.",
   },
   {
     id: 'faq-2',
@@ -330,7 +299,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       'Is a one-page website enough for my business, or do I need a multi-page site?',
     answer:
-      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for projects, listings, treatments, or rooms, we can build a clean multi-page layout instead.',
+      'If you offer a focused set of services, run a clinic or studio, or want a high-converting page for ads and social traffic, a well-structured one-page website is often faster, clearer, and converts better on phones than a cluttered multi-page site. If your business needs separate pages for projects, treatments, or services, we can build a clean multi-page layout instead.',
   },
   {
     id: 'faq-3',
@@ -344,7 +313,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     number: '04',
     question: 'Can you connect my existing booking system, WhatsApp, or contact forms?',
     answer:
-      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, reservation links, or direct inquiry channels, we integrate your preferred contact path cleanly into the site.',
+      'Yes. Whether you use Calendly, Acuity, a clinic/spa booking portal, or direct inquiry channels, we integrate your preferred contact path cleanly into the site.',
   },
   {
     id: 'faq-5',

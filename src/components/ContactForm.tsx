@@ -11,7 +11,6 @@ const CONTACT_SERVICE_OPTIONS = [
   'Business Websites',
   'Health Websites',
   'Wellness Websites',
-  'Hospitality Websites',
   'High-Converting One-Page Sites',
   'Mobile Optimization',
   'Direct Lead Setup',
