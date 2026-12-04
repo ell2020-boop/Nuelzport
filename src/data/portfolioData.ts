@@ -71,7 +71,7 @@ export const PROOF_METRICS = [
   {
     value: '2+',
     label: 'Years Designing',
-    context: 'Business, Health & Wellness & One-Page websites',
+    context: 'Building business, one-page, health & wellness websites.',
   },
   {
     value: '10+',

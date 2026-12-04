@@ -266,7 +266,7 @@ export default function App() {
                           <RevealBlock immediate y={14} delay={0.02}>
                             <p className="text-sm font-medium text-[#CBD5E1]">
                               <span>{DESIGNER_PROFILE.title}</span>
-                              <span className="mx-2 text-[#64748B]" aria-hidden="true">
+                              <span className="mx-2 text-[#94A3B8]" aria-hidden="true">
                                 ·
                               </span>
                               <span>{DESIGNER_PROFILE.location}</span>
@@ -398,7 +398,7 @@ export default function App() {
                             className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5] group-hover:text-[#60A5FA] transition-colors duration-200 tabular-nums"
                           />
                           <div className="text-sm font-medium text-[#E4E4E7]">{metric.label}</div>
-                          <div className="text-xs text-[#A1A1AA]">{metric.context}</div>
+                          <div className="text-xs text-[#CBD5E1]">{metric.context}</div>
                         </motion.div>
                       ))}
                     </div>
@@ -466,7 +466,7 @@ export default function App() {
                               className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                                 isActive
                                   ? 'text-[#050505]'
-                                  : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+                                  : 'text-[#CBD5E1] hover:text-[#F4F4F5]'
                               }`}
                             >
                               {isActive && (
@@ -538,7 +538,7 @@ export default function App() {
 
                                 <div className="relative z-20 p-6 sm:p-8 pb-4 sm:pb-5">
                                   <div className="space-y-3 max-w-2xl">
-                                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
                                       <span>{project.client}</span>
                                       <span aria-hidden="true">·</span>
                                       <span>{project.category}</span>
@@ -580,7 +580,7 @@ export default function App() {
                                       {project.title}
                                     </h3>
 
-                                    <p className="text-sm leading-relaxed text-[#A1A1AA]">
+                                    <p className="text-sm leading-relaxed text-[#CBD5E1]">
                                       {project.summary}
                                     </p>
                                     <p className="text-xs font-medium text-[#60A5FA]">
@@ -652,7 +652,7 @@ export default function App() {
                 {/* Services Section */}
                 <section
                   id="services-section"
-                  className="border-t border-[#1E293B] bg-[#101B32]/65 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#152547]/55 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -691,7 +691,7 @@ export default function App() {
                               </h3>
                             </div>
 
-                            <p className="md:col-span-7 text-sm leading-relaxed text-[#A1A1AA] group-hover:text-[#D4D4D8] transition-colors duration-200">
+                            <p className="md:col-span-7 text-sm leading-relaxed text-[#CBD5E1] group-hover:text-[#D4D4D8] transition-colors duration-200">
                               {service.description}
                             </p>
                           </motion.div>
@@ -699,7 +699,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <p className="mt-6 text-xs sm:text-sm text-[#A1A1AA] lg:pl-[calc(33.333333%+1rem)]">
+                    <p className="mt-6 text-xs sm:text-sm text-[#CBD5E1] lg:pl-[calc(33.333333%+1rem)]">
                       Every build includes mobile optimization and one-tap call, WhatsApp and email setup.
                     </p>
 
@@ -826,7 +826,7 @@ export default function App() {
                               <div className="text-sm font-semibold text-[#F4F4F5] group-hover:text-[#60A5FA] transition-colors">
                                 {item.title}
                               </div>
-                              <p className="text-xs leading-relaxed text-[#A1A1AA]">{item.detail}</p>
+                              <p className="text-xs leading-relaxed text-[#CBD5E1]">{item.detail}</p>
                             </motion.div>
                           ))}
                         </div>
@@ -847,7 +847,7 @@ export default function App() {
                             }}
                             className="space-y-2"
                           >
-                            <div className="text-xs font-medium text-[#71717A]">{group.label}</div>
+                            <div className="text-xs font-medium text-[#CBD5E1]">{group.label}</div>
                             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#E4E4E7]">
                               {group.items.map((tool, idx) => (
                                 <span
@@ -856,7 +856,7 @@ export default function App() {
                                 >
                                   <span>{tool}</span>
                                   {idx < group.items.length - 1 && (
-                                    <span className="text-[#52525B]" aria-hidden="true">
+                                    <span className="text-[#94A3B8]" aria-hidden="true">
                                       ·
                                     </span>
                                   )}
@@ -873,7 +873,7 @@ export default function App() {
                 {/* Process & Guarantees Section (replaces fabricated reviews) */}
                 <section
                   id="guarantees-section"
-                  className="border-t border-[#1E293B] bg-[#101C36]/45 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#16274D]/45 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="space-y-2 mb-12 max-w-xl">
@@ -928,7 +928,7 @@ export default function App() {
                 {/* FAQ Section */}
                 <section
                   id="faq-section"
-                  className="border-t border-[#1E293B] bg-[#0F1B34]/45 backdrop-blur-md scroll-mt-16"
+                  className="border-t border-[#1E293B] bg-[#142346]/45 backdrop-blur-md scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -942,7 +942,7 @@ export default function App() {
                           </h2>
                         </MaskedLineReveal>
                         <RevealBlock y={14} delay={0.12}>
-                          <p className="text-sm leading-relaxed text-[#A1A1AA]">
+                          <p className="text-sm leading-relaxed text-[#CBD5E1]">
                             Clear answers on timelines, mobile usability, booking integrations, and
                             how a risk-free live preview works.
                           </p>
@@ -961,7 +961,7 @@ export default function App() {
                 {/* Contact Section */}
                 <section
                   id="contact-section"
-                  className="relative border-t border-[#1E293B] bg-[#12203D]/40 backdrop-blur-sm flex-1 scroll-mt-16"
+                  className="relative border-t border-[#1E293B] bg-[#172952]/40 backdrop-blur-sm flex-1 scroll-mt-16"
                 >
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-28">
                     <div className="max-w-3xl mx-auto space-y-8">
@@ -990,7 +990,7 @@ export default function App() {
                       </RevealBlock>
 
                       <RevealBlock y={10} delay={0.2}>
-                        <p className="text-center text-sm text-[#A1A1AA]">
+                        <p className="text-center text-sm text-[#CBD5E1]">
                           We respond within 4 hours.
                         </p>
                       </RevealBlock>
@@ -1004,7 +1004,7 @@ export default function App() {
 
         {/* QUIET FOOTER */}
         <footer className="border-t border-[#1E293B] bg-[#0D1528]/85 backdrop-blur-md">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CBD5E1]">
             <div>
               © <span className="tabular-nums">2026</span> {DESIGNER_PROFILE.agencyName}. All rights reserved.
             </div>
@@ -1015,7 +1015,7 @@ export default function App() {
                 onClick={() => navigateToPage('about', 'contact')}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="text-[#A1A1AA] hover:text-[#E4E4E7] transition-colors cursor-pointer whitespace-nowrap"
+                className="text-[#CBD5E1] hover:text-[#E4E4E7] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Contact
               </motion.button>
@@ -1024,7 +1024,7 @@ export default function App() {
                 onClick={() => navigateToPage('home', 'home')}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="text-[#A1A1AA] hover:text-[#F4F4F5] transition-colors cursor-pointer whitespace-nowrap"
+                className="text-[#CBD5E1] hover:text-[#F4F4F5] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Home
               </motion.button>

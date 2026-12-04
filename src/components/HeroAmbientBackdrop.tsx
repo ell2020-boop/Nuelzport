@@ -163,9 +163,9 @@ export function HeroAmbientBackdrop() {
         className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#60A5FA]/50 to-transparent"
       />
 
-      {/* Balanced dark slate-navy scrim keeps outcomes copy legible while letting the bright studio office shine */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#091020]/86 via-[#0C162B]/66 to-[#101E3A]/34" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A1222]/45 via-[#0B1426]/25 to-[#0D1528]/78" />
+      {/* Balanced slate-navy scrim keeps hero copy legible while letting the brighter studio gradient shine */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0E1A33]/80 via-[#132346]/58 to-[#192E59]/28" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#101D38]/38 via-[#12203E]/20 to-[#111E3A]/68" />
     </div>
   );
 }

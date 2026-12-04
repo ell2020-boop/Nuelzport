@@ -32,7 +32,7 @@
 
 @layer base {
   html {
-    background-color: #0b1221;
+    background-color: #101b33;
     color: #f4f4f5;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -50,18 +50,18 @@
 }
 
 .bg-black-blue-gradient {
-  background-color: #0b1221;
+  background-color: #101b33;
   background-image:
-    radial-gradient(ellipse 75% 50% at 14% 12%, rgba(59, 130, 246, 0.24), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 86% 38%, rgba(37, 99, 235, 0.2), transparent 58%),
-    radial-gradient(ellipse 70% 50% at 46% 86%, rgba(96, 165, 250, 0.16), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 14% 12%, rgba(59, 130, 246, 0.34), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 86% 38%, rgba(37, 99, 235, 0.28), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 46% 86%, rgba(96, 165, 250, 0.24), transparent 60%),
     linear-gradient(
       135deg,
-      #0b1221 0%,
-      #0f1a33 28%,
-      #17284d 50%,
-      #101b34 76%,
-      #0d1528 100%
+      #101b33 0%,
+      #16264a 28%,
+      #1f3668 50%,
+      #162648 76%,
+      #111d38 100%
     );
   background-attachment: fixed;
 }

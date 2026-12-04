@@ -61,7 +61,7 @@ export function CaseStudyModal({
           >
             {/* Modal Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-[#0B1324]/95 backdrop-blur-md border-b border-[#1E2E4E]">
-              <div className="flex items-center gap-2 text-xs text-[#A1A1AA] min-w-0 truncate">
+              <div className="flex items-center gap-2 text-xs text-[#CBD5E1] min-w-0 truncate">
                 <span>{project.client}</span>
                 <span aria-hidden="true">·</span>
                 <span>{project.category}</span>
@@ -148,16 +148,16 @@ export function CaseStudyModal({
                     >
                       {project.title}
                     </h2>
-                    <p className="text-base leading-relaxed text-[#A1A1AA]">{project.summary}</p>
+                    <p className="text-base leading-relaxed text-[#CBD5E1]">{project.summary}</p>
                   </div>
 
                   <div className="space-y-3 lg:pl-6 lg:border-l border-[#27272A]">
                     <div>
-                      <div className="text-xs text-[#71717A] mb-1">Role</div>
+                      <div className="text-xs text-[#CBD5E1] mb-1">Role</div>
                       <div className="text-sm font-medium text-[#F4F4F5]">{project.role}</div>
                     </div>
                     <div>
-                      <div className="text-xs text-[#71717A] mb-1">
+                      <div className="text-xs text-[#CBD5E1] mb-1">
                         {project.isConcept ? 'Concept Focus' : 'Project Focus'}
                       </div>
                       <div className="text-sm font-medium text-[#60A5FA]">
@@ -171,24 +171,24 @@ export function CaseStudyModal({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
                     <h3 className="text-sm font-semibold text-[#F4F4F5]">The Challenge</h3>
-                    <p className="text-sm leading-relaxed text-[#A1A1AA]">{project.challenge}</p>
+                    <p className="text-sm leading-relaxed text-[#CBD5E1]">{project.challenge}</p>
                   </div>
                   <div className="space-y-2">
                     <h3 className="text-sm font-semibold text-[#F4F4F5]">Design Approach</h3>
-                    <p className="text-sm leading-relaxed text-[#A1A1AA]">{project.approach}</p>
+                    <p className="text-sm leading-relaxed text-[#CBD5E1]">{project.approach}</p>
                   </div>
                 </div>
 
                 {/* Deliverables & Action */}
                 <div className="pt-6 border-t border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div>
-                    <div className="text-xs text-[#71717A] mb-1.5">Key Deliverables</div>
+                    <div className="text-xs text-[#CBD5E1] mb-1.5">Key Deliverables</div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#E4E4E7]">
                       {project.deliverables.map((item, idx) => (
                         <span key={item} className="inline-flex items-center gap-3">
                           <span>{item}</span>
                           {idx < project.deliverables.length - 1 && (
-                            <span className="text-[#52525B]" aria-hidden="true">
+                            <span className="text-[#94A3B8]" aria-hidden="true">
                               ·
                             </span>
                           )}

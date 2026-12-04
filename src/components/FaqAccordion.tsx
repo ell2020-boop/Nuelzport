@@ -63,7 +63,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
                   <span
                     className={`font-mono text-xs tabular-nums pt-0.5 sm:pt-0 shrink-0 transition-colors duration-200 ${
-                      isOpen ? 'text-[#60A5FA]' : 'text-[#71717A] group-hover:text-[#60A5FA]'
+                      isOpen ? 'text-[#60A5FA]' : 'text-[#CBD5E1] group-hover:text-[#60A5FA]'
                     }`}
                   >
                     {item.number}
@@ -81,7 +81,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                     borderColor: isOpen ? 'rgba(96, 165, 250, 0.5)' : 'rgba(63, 63, 70, 0.7)',
                   }}
                   transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-                  className="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#A1A1AA] group-hover:text-[#F4F4F5]"
+                  className="w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#CBD5E1] group-hover:text-[#F4F4F5]"
                 >
                   <Plus className={`w-4 h-4 ${isOpen ? 'text-[#60A5FA]' : ''}`} />
                 </motion.span>

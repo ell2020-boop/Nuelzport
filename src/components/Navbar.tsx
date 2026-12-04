@@ -80,7 +80,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                  isActive ? 'text-[#60A5FA]' : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+                  isActive ? 'text-[#60A5FA]' : 'text-[#CBD5E1] hover:text-[#F4F4F5]'
                 }`}
               >
                 <span>{item.label}</span>

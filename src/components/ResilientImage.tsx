@@ -33,9 +33,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#0B1324] border border-[#1E2E4E] text-[#A1A1AA] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#0B1324] border border-[#1E2E4E] text-[#CBD5E1] p-6 text-center ${className}`}
       >
-        <ImageIcon className="w-7 h-7 mb-3 text-[#71717A]" aria-hidden="true" />
+        <ImageIcon className="w-7 h-7 mb-3 text-[#CBD5E1]" aria-hidden="true" />
         <span className="text-sm font-medium text-[#E4E4E7]">{title ?? alt}</span>
       </div>
     );

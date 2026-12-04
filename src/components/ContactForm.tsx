@@ -139,7 +139,7 @@ export function ContactForm() {
           <h3 className="text-xl font-semibold tracking-tight text-[#F4F4F5]">
             Request Your Free Preview
           </h3>
-          <p className="text-xs sm:text-sm text-[#A1A1AA]">
+          <p className="text-xs sm:text-sm text-[#CBD5E1]">
             Share a few details below to request your free live preview.
           </p>
         </div>
@@ -224,7 +224,7 @@ export function ContactForm() {
           {/* Email (optional) */}
           <div className="space-y-1.5">
             <label htmlFor="contact-email" className="block text-xs font-medium text-[#D4D4D8]">
-              Email <span className="text-[#71717A]">(optional)</span>
+              Email <span className="text-[#CBD5E1]">(optional)</span>
             </label>
             <input
               id="contact-email"
@@ -275,7 +275,7 @@ export function ContactForm() {
         {/* Message (optional) */}
         <div className="space-y-1.5">
           <label htmlFor="contact-message" className="block text-xs font-medium text-[#D4D4D8]">
-            Project Details <span className="text-[#71717A]">(optional)</span>
+            Project Details <span className="text-[#CBD5E1]">(optional)</span>
           </label>
           <textarea
             id="contact-message"
