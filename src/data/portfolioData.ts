@@ -1,6 +1,7 @@
 import darianPoolsideImg from '../assets/images/darian_poolside_real.webp';
 import killingsworthHeroImg from '../assets/images/killingsworth_hero_real.webp';
 import drSpaImg from '../assets/images/dr_spa_hero.webp';
+import orchidDentalImg from '../assets/images/orchid_dental_hero.webp';
 import onePageConsultantImg from '../assets/images/work_one_page_consultant.webp';
 
 export type PageId = 'home' | 'about';
@@ -169,6 +170,36 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: drSpaImg,
     imageAlt:
       'Hero photograph from Dr Spa Beauty and Wellness showing serene luxury spa interior and relaxation treatments in Ibara, Abeokuta',
+    imageWidth: 800,
+    imageHeight: 600,
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'orchid-dental-care',
+    title: 'Orchid Dental Care — Calm, Transparent Dentistry',
+    client: 'Orchid Dental Care',
+    category: 'Health & Wellness',
+    year: '2026',
+    role: 'Web Design & Frontend Build',
+    isConcept: false,
+    liveUrl: 'https://orchid-dental.vercel.app',
+    projectFocus:
+      'Interactive Smile Quiz, transparent written care plans, and dual-studio booking for Victoria Island & Lekki Phase 1.',
+    summary:
+      'A gentle, high-trust website for Orchid Dental Care serving patients across Victoria Island and Lekki Phase 1 in Lagos, covering cosmetic, restorative, orthodontic, and family dentistry.',
+    challenge:
+      'Patients comparing dental clinics want transparent care expectations, calm visual reassurance, and an easy way to book at their preferred branch without rushed clinical clutter.',
+    approach:
+      'Built an unhurried, editorial clinic experience featuring an interactive Smile Quiz, curated Smile Case Gallery, dedicated Victoria Island and Lekki Phase 1 location guides, and direct appointment booking.',
+    deliverables: [
+      'Dental & Wellness UI',
+      'Interactive Smile Quiz',
+      'Smile Case Gallery',
+      'Dual-Studio Booking Flow',
+    ],
+    image: orchidDentalImg,
+    imageAlt:
+      'Hero photograph from Orchid Dental Care showing calm, patient-centered cosmetic and restorative dentistry in Lagos, Nigeria',
     imageWidth: 800,
     imageHeight: 600,
     aspectClass: 'aspect-[4/3]',
