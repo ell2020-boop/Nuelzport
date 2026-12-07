@@ -991,7 +991,7 @@ export default function App() {
 
                       <RevealBlock y={10} delay={0.2}>
                         <p className="text-center text-sm text-[#CBD5E1]">
-                          We respond within 4 hours.
+                          We respond within an hour.
                         </p>
                       </RevealBlock>
                     </div>

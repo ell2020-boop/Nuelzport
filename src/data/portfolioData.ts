@@ -78,7 +78,7 @@ export const PROOF_METRICS = [
     label: 'Sites Built',
     context: 'Custom client builds & focused one-page sites',
   },
-  { value: '4h', label: 'Response Window', context: 'Direct Quote Form Replies' },
+  { value: '1h', label: 'Response Window', context: 'Direct Quote Form Replies' },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
