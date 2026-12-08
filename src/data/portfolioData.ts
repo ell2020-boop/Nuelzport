@@ -1,5 +1,7 @@
 import darianPoolsideImg from '../assets/images/darian_poolside_real.webp';
 import killingsworthHeroImg from '../assets/images/killingsworth_hero_real.webp';
+import samanateHeroImg from '../assets/images/samanate_hero.webp';
+import teoarisHeroImg from '../assets/images/teoaris_consult_hero.webp';
 import drSpaImg from '../assets/images/dr_spa_hero.webp';
 import orchidDentalImg from '../assets/images/orchid_dental_hero.webp';
 import onePageConsultantImg from '../assets/images/work_one_page_consultant.webp';
@@ -142,6 +144,66 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Real architectural Florida coastal residence photo from Killingsworth Homes showing board-formed concrete, travertine terrace, and infinity pool',
     imageWidth: 1100,
     imageHeight: 614,
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'samanate-construction',
+    title: 'Samanate Construction Limited — Master Building & Civil Engineering',
+    client: 'Samanate Construction Limited',
+    category: 'Business',
+    year: '2026',
+    role: 'Web Design & Frontend Build',
+    isConcept: false,
+    liveUrl: 'https://samanateconstruction.vercel.app',
+    projectFocus:
+      'Architectural portfolio showcase spanning residential villas, commercial pavilions, and institutional builds in Lagos with direct project consultation.',
+    summary:
+      'An editorial master building and civil engineering website for Samanate Construction Limited in Lagos, highlighting structural steel, coastal foundations, and turnkey construction for architects and developers.',
+    challenge:
+      'High-end construction and civil engineering firms need a disciplined digital presence that proves structural capability, site precision, and material craft without cluttered contractor templates.',
+    approach:
+      'Built an architectural warm-stone and charcoal showcase pairing full-bleed Lagos build photography with structural capabilities, deep foundation detailing, and a direct project consultation inquiry flow.',
+    deliverables: [
+      'Architectural Construction UI',
+      'Signature Build Case Grid',
+      'Structural Capability Breakdown',
+      'Project Consultation Flow',
+    ],
+    image: samanateHeroImg,
+    imageAlt:
+      'Architectural monolith concrete construction showcase from Samanate Construction Limited in Lagos, Nigeria',
+    imageWidth: 800,
+    imageHeight: 600,
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'teoaris-consulting',
+    title: 'Teoaris Consulting — Business Management Consultancy in Lagos',
+    client: 'Teoaris Consulting',
+    category: 'Business',
+    year: '2026',
+    role: 'Web Design & Frontend Build',
+    isConcept: false,
+    liveUrl: 'https://teoarisconsult.vercel.app',
+    projectFocus:
+      'Executive advisory positioning across Strategy & Market Entry, Business Transformation, and Organisation & People with direct consultation booking.',
+    summary:
+      'An authoritative editorial website for Teoaris Consulting in Lagos, partnering with enterprises, startups, and institutions across Nigeria and Africa on strategy execution, transformation, and leadership performance.',
+    challenge:
+      'Management consultancies need a calm, high-credibility digital presence that communicates analytical rigor, real operating-model experience, and executive authority without generic corporate clichés.',
+    approach:
+      'Designed an editorial ivory, obsidian, and brushed-gold web experience showcasing structured three-pillar practice areas, case diagnostics from Lagos engagements, and a direct executive consultation workflow.',
+    deliverables: [
+      'Executive Consultancy UI',
+      'Three-Pillar Practice Architecture',
+      'Advisory Case Highlights',
+      'Direct Consultation Inquiry Flow',
+    ],
+    image: teoarisHeroImg,
+    imageAlt:
+      'Executive management consultancy boardroom overlooking the Lagos skyline at golden hour for Teoaris Consulting',
+    imageWidth: 1200,
+    imageHeight: 900,
     aspectClass: 'aspect-[4/3]',
   },
   {

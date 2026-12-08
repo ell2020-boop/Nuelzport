@@ -132,11 +132,11 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Scroll Progress Hairline */}
+      {/* Viewport Top-Edge Scroll Progress Drafting Line (2px) */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#93C5FD] pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#93C5FD] pointer-events-none"
       />
 
       {/* Mobile Drawer */}

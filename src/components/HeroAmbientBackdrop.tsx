@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import heroOfficeBackdropImg from '../assets/images/hero_office_backdrop.webp';
+import heroWebNetworkImg from '../assets/images/hero_web_network.webp';
 
 const FLOATING_MOTES = [
   { id: 1, left: '14%', top: '76%', size: 4, duration: 13, delay: 0, driftX: 24, tint: 'warm' },
@@ -44,33 +44,33 @@ export function HeroAmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0D1528] select-none"
     >
-      {/* Layer 1: Ken Burns animated niche-friendly atelier texture with subtle pointer parallax */}
+      {/* Layer 1: Ken Burns animated web network artwork with subtle pointer parallax */}
       <motion.div
         style={{ x: parallaxImgX, y: parallaxImgY }}
         className="absolute -inset-8 will-change-transform"
       >
         <motion.img
-          src={heroOfficeBackdropImg}
+          src={heroWebNetworkImg}
           alt=""
-          width={1200}
-          height={670}
+          width={1280}
+          height={720}
           loading="eager"
           fetchPriority="low"
           decoding="async"
           referrerPolicy="no-referrer"
-          initial={{ scale: 1.08, opacity: 0.78 }}
+          initial={{ scale: 1.06, opacity: 0.78 }}
           animate={{
-            scale: [1.05, 1.15, 1.09, 1.05],
-            x: [0, -24, 16, 0],
-            y: [0, -14, 10, 0],
-            opacity: [0.76, 0.9, 0.82, 0.76],
+            scale: [1.04, 1.13, 1.08, 1.04],
+            x: [0, -20, 14, 0],
+            y: [0, -12, 8, 0],
+            opacity: [0.76, 0.92, 0.82, 0.76],
           }}
           transition={{
             duration: 22,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="w-full h-full object-cover brightness-[0.95] contrast-[1.06] saturate-[1.06] will-change-transform"
+          className="w-full h-full object-cover object-center brightness-[0.98] contrast-[1.06] saturate-[1.08] will-change-transform"
         />
       </motion.div>
 

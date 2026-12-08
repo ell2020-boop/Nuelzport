@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import {
-  ArrowUpRight,
   ArrowRight,
 } from 'lucide-react';
 import {
@@ -21,6 +20,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { ResilientImage } from './components/ResilientImage';
 import { HeroAmbientBackdrop } from './components/HeroAmbientBackdrop';
+import { StickyShowcasePanel } from './components/StickyShowcasePanel';
 import heroOfficeLaptopImg from './assets/images/hero_office_laptop_html.webp';
 import {
   EDITORIAL_EASE,
@@ -29,6 +29,7 @@ import {
   AnimatedMetricValue,
   SpotlightSurface,
   TiltMediaFrame,
+  HairlineDivider,
 } from './components/MotionPrimitives';
 
 const CaseStudyModal = lazy(() =>
@@ -378,7 +379,8 @@ export default function App() {
                     </div>
 
                     {/* Full-Width 3-Column Proof Strip */}
-                    <div className="mt-14 pt-8 border-t border-[#27272A] grid grid-cols-1 sm:grid-cols-3 gap-8">
+                    <HairlineDivider className="mt-14" />
+                    <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
                       {PROOF_METRICS.map((metric, idx) => (
                         <motion.div
                           key={metric.label}
@@ -431,229 +433,80 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Works Section */}
-                <section
-                  id="works-section"
-                  className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24 scroll-mt-16"
-                >
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                    <div className="space-y-2 max-w-xl">
-                      <RevealBlock y={12}>
-                        <p className="text-xs font-medium text-[#60A5FA]">Works</p>
+                {/* Works Section: Full-Viewport Sticky Curtain-Reveal Showcase */}
+                <section id="works-section" className="relative w-full scroll-mt-16">
+                  <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 lg:pt-24 pb-10">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                      <div className="space-y-2 max-w-xl">
+                        <RevealBlock y={12}>
+                          <p className="text-xs font-medium text-[#60A5FA]">Works</p>
+                        </RevealBlock>
+                        <MaskedLineReveal delay={0.06}>
+                          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
+                            Selected client builds and concept websites crafted to convert.
+                          </h2>
+                        </MaskedLineReveal>
+                      </div>
+
+                      {/* Interactive Segmented Filter Control with Sliding Pill Indicator */}
+                      <RevealBlock y={14} delay={0.1}>
+                        <div
+                          role="group"
+                          aria-label="Filter projects by category"
+                          className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0B1324]/92 border border-[#1E2E4E] rounded-lg self-start md:self-auto shadow-lg shadow-black/30"
+                        >
+                          {FILTER_CATEGORIES.map((category) => {
+                            const isActive = activeCategory === category;
+                            return (
+                              <motion.button
+                                key={category}
+                                type="button"
+                                whileTap={{ scale: 0.94 }}
+                                onClick={() => setActiveCategory(category)}
+                                className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                                  isActive
+                                    ? 'text-[#050505]'
+                                    : 'text-[#CBD5E1] hover:text-[#F4F4F5]'
+                                }`}
+                              >
+                                {isActive && (
+                                  <motion.span
+                                    layoutId="works-category-indicator"
+                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                    className="absolute inset-0 rounded-md bg-[#F4F4F5]"
+                                  />
+                                )}
+                                <span className="relative z-10">{category}</span>
+                              </motion.button>
+                            );
+                          })}
+                        </div>
                       </RevealBlock>
-                      <MaskedLineReveal delay={0.06}>
-                        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F4F5]">
-                          Selected client builds and concept websites crafted to convert.
-                        </h2>
-                      </MaskedLineReveal>
                     </div>
 
-                    {/* Interactive Segmented Filter Control with Sliding Pill Indicator */}
-                    <RevealBlock y={14} delay={0.1}>
-                      <div
-                        role="group"
-                        aria-label="Filter projects by category"
-                        className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0B1324]/92 border border-[#1E2E4E] rounded-lg self-start md:self-auto shadow-lg shadow-black/30"
-                      >
-                        {FILTER_CATEGORIES.map((category) => {
-                          const isActive = activeCategory === category;
-                          return (
-                            <motion.button
-                              key={category}
-                              type="button"
-                              whileTap={{ scale: 0.94 }}
-                              onClick={() => setActiveCategory(category)}
-                              className={`relative px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
-                                isActive
-                                  ? 'text-[#050505]'
-                                  : 'text-[#CBD5E1] hover:text-[#F4F4F5]'
-                              }`}
-                            >
-                              {isActive && (
-                                <motion.span
-                                  layoutId="works-category-indicator"
-                                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                  className="absolute inset-0 rounded-md bg-[#F4F4F5]"
-                                />
-                              )}
-                              <span className="relative z-10">{category}</span>
-                            </motion.button>
-                          );
-                        })}
-                      </div>
-                    </RevealBlock>
+                    <HairlineDivider className="mt-10" />
                   </div>
 
-                  {/* Media-First Asymmetric Bento Grid */}
-                  <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <AnimatePresence mode="popLayout">
-                      {filteredProjects.map((project, idx) => {
-                        const isWideFeatured = activeCategory === 'All Work' && idx === 0;
-                        return (
-                          <motion.article
-                            key={project.id}
-                            layout
-                            initial={{ opacity: 0, y: 26, scale: 0.98 }}
-                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-                            viewport={{ once: true, amount: 0.14 }}
-                            transition={{
-                              duration: 0.58,
-                              delay: idx * 0.07,
-                              ease: EDITORIAL_EASE,
-                              layout: { duration: 0.38, ease: EDITORIAL_EASE },
-                            }}
-                            whileHover={{ y: -4 }}
-                            whileTap={{ scale: 0.985 }}
-                            className={`group rounded-2xl border border-[#1E2E4E] bg-[#0B1324]/92 backdrop-blur-md overflow-hidden transition-colors duration-300 hover:border-[#3B82F6]/60 shadow-xl shadow-black/40 ${
-                              isWideFeatured ? 'md:col-span-2' : ''
-                            }`}
-                          >
-                            <SpotlightSurface className="h-full flex flex-col">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProject(project)}
-                                className="w-full text-left block cursor-pointer focus-visible:outline-none flex-1"
-                              >
-                                <div
-                                  className={`relative overflow-hidden bg-[#09101E] ${
-                                    isWideFeatured ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/3]'
-                                  }`}
-                                >
-                                  <ResilientImage
-                                    src={project.image}
-                                    alt={project.imageAlt}
-                                    title={project.title}
-                                    width={project.imageWidth}
-                                    height={project.imageHeight}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="w-full h-full object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] group-hover:brightness-105 will-change-transform"
-                                  />
-                                  <div
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1324]/75 via-transparent to-transparent opacity-65 group-hover:opacity-80 transition-opacity duration-500"
-                                  />
-                                </div>
-
-                                <div className="relative z-20 p-6 sm:p-8 pb-4 sm:pb-5">
-                                  <div className="space-y-3 max-w-2xl">
-                                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#CBD5E1]">
-                                      <span>{project.client}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span>{project.category}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span className="font-mono tabular-nums">{project.year}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span
-                                        className={`inline-flex items-center gap-1.5 font-medium ${
-                                          project.isComingSoon
-                                            ? 'text-[#60A5FA]'
-                                            : project.isConcept
-                                              ? 'text-white'
-                                              : 'text-[#4ADE80]'
-                                        }`}
-                                      >
-                                        {!project.isConcept && !project.isComingSoon && (
-                                          <motion.span
-                                            aria-hidden="true"
-                                            animate={{ scale: [1, 1.45, 1], opacity: [0.65, 1, 0.65] }}
-                                            transition={{
-                                              duration: 2.2,
-                                              repeat: Infinity,
-                                              ease: 'easeInOut',
-                                            }}
-                                            className="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"
-                                          />
-                                        )}
-                                        <span>
-                                          {project.isComingSoon
-                                            ? 'Coming soon'
-                                            : project.isConcept
-                                              ? 'Concept'
-                                              : 'Live Site'}
-                                        </span>
-                                      </span>
-                                    </div>
-
-                                    <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F4F5] group-hover:text-[#60A5FA] transition-colors duration-200">
-                                      {project.title}
-                                    </h3>
-
-                                    <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                                      {project.summary}
-                                    </p>
-                                    <p className="text-xs font-medium text-[#60A5FA]">
-                                      {project.projectFocus}
-                                    </p>
-                                  </div>
-                                </div>
-                              </button>
-
-                              <div className="relative z-20 px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex flex-wrap items-center justify-between gap-4">
-                                <motion.button
-                                  type="button"
-                                  onClick={() => setSelectedProject(project)}
-                                  whileHover={{ x: 2 }}
-                                  whileTap={{ scale: 0.94 }}
-                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 -ml-3.5 rounded-lg text-sm font-medium text-[#F4F4F5] hover:text-[#60A5FA] hover:bg-[#141824]/70 transition-colors whitespace-nowrap cursor-pointer"
-                                >
-                                  <span>View Case Study</span>
-                                  <motion.span
-                                    animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
-                                    transition={{
-                                      duration: 1.5,
-                                      repeat: Infinity,
-                                      repeatDelay: 2.4,
-                                      ease: EDITORIAL_EASE,
-                                    }}
-                                    className="inline-flex"
-                                  >
-                                    <ArrowUpRight
-                                      className="w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-                                      aria-hidden="true"
-                                    />
-                                  </motion.span>
-                                </motion.button>
-
-                                {project.liveUrl && (
-                                  <motion.a
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    whileHover={{ y: -1.5, scale: 1.02 }}
-                                    whileTap={{ scale: 0.94 }}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#4ADE80] hover:text-[#86EFAC] bg-[#14532D]/20 border border-[#22C55E]/30 hover:border-[#4ADE80]/50 transition-colors whitespace-nowrap"
-                                  >
-                                    <span>Visit Live Site</span>
-                                    <motion.span
-                                      animate={{ x: [0, 2, 0], y: [0, -2, 0] }}
-                                      transition={{
-                                        duration: 1.5,
-                                        repeat: Infinity,
-                                        repeatDelay: 2,
-                                        ease: EDITORIAL_EASE,
-                                      }}
-                                      className="inline-flex"
-                                    >
-                                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                                    </motion.span>
-                                  </motion.a>
-                                )}
-                              </div>
-                            </SpotlightSurface>
-                          </motion.article>
-                        );
-                      })}
-                    </AnimatePresence>
-                  </motion.div>
+                  {/* Layered 100vh Sticky Curtain-Reveal Architectural Plates */}
+                  <div key={activeCategory} className="relative w-full">
+                    {filteredProjects.map((project, idx) => (
+                      <StickyShowcasePanel
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        total={filteredProjects.length}
+                        onSelect={setSelectedProject}
+                      />
+                    ))}
+                  </div>
                 </section>
 
                 {/* Services Section */}
                 <section
                   id="services-section"
-                  className="border-t border-[#1E293B] bg-[#152547]/55 backdrop-blur-md scroll-mt-16"
+                  className="relative z-20 bg-[#152547]/95 backdrop-blur-md scroll-mt-16"
                 >
+                  <HairlineDivider />
                   <div className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-20 lg:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                       <div className="lg:col-span-4 space-y-3">
@@ -703,7 +556,8 @@ export default function App() {
                       Every build includes mobile optimization and one-tap call, WhatsApp and email setup.
                     </p>
 
-                    <div className="mt-12 pt-8 border-t border-[#18181B] flex items-center justify-end">
+                    <HairlineDivider className="mt-12" />
+                    <div className="pt-8 flex items-center justify-end">
                       <motion.button
                         type="button"
                         aria-label="Next page: About"
@@ -1003,7 +857,7 @@ export default function App() {
         </main>
 
         {/* QUIET FOOTER */}
-        <footer className="border-t border-[#1E293B] bg-[#0D1528]/85 backdrop-blur-md">
+        <footer className="relative z-20 border-t border-[#1E293B] bg-[#0D1528]/92 backdrop-blur-md">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CBD5E1]">
             <div>
               © <span className="tabular-nums">2026</span> {DESIGNER_PROFILE.agencyName}. All rights reserved.

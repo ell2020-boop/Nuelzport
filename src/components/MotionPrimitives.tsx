@@ -268,3 +268,27 @@ export function TiltMediaFrame({ children, className = '' }: TiltMediaFrameProps
     </motion.div>
   );
 }
+
+interface HairlineDividerProps {
+  className?: string;
+  delay?: number;
+}
+
+export function HairlineDivider({ className = '', delay = 0 }: HairlineDividerProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div aria-hidden="true" className={`h-px w-full bg-[#263759] ${className}`} />;
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.85, delay, ease: EDITORIAL_EASE }}
+      className={`h-px w-full origin-left bg-[#263759] ${className}`}
+    />
+  );
+}
